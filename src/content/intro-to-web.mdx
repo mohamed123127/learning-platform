@@ -1,0 +1,244 @@
+## The three languages of the web
+
+Every website you visit, like YouTube, Google or Instagram, is built with **three languages** that work together:
+
+| Language | Its job | Think of it as… |
+| --- | --- | --- |
+| **HTML** | The **content and structure** of the page | The **skeleton** of a body |
+| **CSS** | The **look**: colors, fonts, sizes, layout | The **skin and clothes** |
+| **JavaScript** | The **behavior**: what happens when you click, type, scroll… | The **muscles and brain** |
+
+Another way to picture it is a house:
+
+- **HTML** is the walls, the doors and the rooms.
+- **CSS** is the paint, the furniture and the decoration.
+- **JavaScript** is the electricity: lights that turn on, a doorbell that rings.
+
+The browser (Chrome, Firefox, Safari, Edge) reads these three languages and turns them into the page you see.
+
+## See it in action
+
+Below is a small website. Use the switches to build it step by step:
+
+1. Start with everything **off**: the page is empty.
+2. Turn on **HTML**: the content appears, but it is plain.
+3. Turn on **CSS**: the page becomes colorful and organized.
+4. Turn on **JavaScript**: the buttons start working. Try them!
+
+<WebLayersDemo />
+
+<Callout type="tip" title="What to notice">
+With **HTML only**, all the information is already there. CSS and JavaScript don't add content. They change how the content **looks** and how it **behaves**.
+</Callout>
+
+## HTML: the structure
+
+### What is HTML?
+
+**HTML** stands for **H**yper**T**ext **M**arkup **L**anguage. It is **not** a programming language. It is a **markup** language: we use it to **describe** what each piece of content is.
+
+We do this with **tags**. For example, `<h1>` means "this is the main title" and `<p>` means "this is a paragraph":
+
+```html
+<h1>Sunny Café</h1>
+<p>Fresh coffee, every morning.</p>
+```
+
+### What do we use HTML for?
+
+- Writing **titles** and **paragraphs** of text
+- Adding **images**, **videos** and **audio**
+- Creating **links** to other pages
+- Making **lists** (a menu, a to-do list, steps of a recipe)
+- Building **tables** (a timetable, a price list)
+- Creating **forms** (login, sign-up, contact, search)
+
+### What can we build with HTML?
+
+- A simple personal page or CV
+- A recipe page with ingredients and steps
+- A blog article
+- A restaurant menu
+- A contact form
+
+Click **Preview** to see what the browser shows for this HTML. You can also change the code. Try changing the title!
+
+<Playground code={`
+<h1>My Recipe: Pancakes</h1>
+<p>Easy pancakes, ready in 15 minutes.</p>
+
+<h2>Ingredients</h2>
+<ul>
+  <li>2 eggs</li>
+  <li>1 cup of flour</li>
+  <li>1 cup of milk</li>
+</ul>
+
+<a href="https://en.wikipedia.org/wiki/Pancake">Learn more about pancakes</a>
+`} />
+
+## CSS: the style
+
+### What is CSS?
+
+**CSS** stands for **C**ascading **S**tyle **S**heets. It tells the browser **how the HTML should look**: colors, fonts, sizes, spacing and the position of each element.
+
+A CSS rule picks an element, then gives it styles:
+
+```css
+h1 {
+  color: brown;
+  font-size: 40px;
+}
+```
+
+This rule means: "every `<h1>` should be brown and 40 pixels tall."
+
+### What do we use CSS for?
+
+- Changing **colors** of text and backgrounds
+- Choosing **fonts** and text sizes
+- Adding **space** around and between elements
+- Creating **layouts**: columns, grids, a sidebar, a header
+- Making a page look good on **phones, tablets and computers** (responsive design)
+- Adding **animations** and hover effects
+
+### What can we build with CSS?
+
+- A beautiful landing page for a product
+- A dark mode version of a website
+- A photo gallery arranged in a grid
+- Stylish buttons and cards
+- A website that adapts to phone screens
+
+Here is the same recipe, with CSS added inside a `<style>` tag. Preview it, then try changing the colors:
+
+<Playground height={420} code={`
+<style>
+  body {
+    font-family: sans-serif;
+    background: #fff7ed;
+    padding: 20px;
+  }
+  h1 {
+    color: #c2410c;
+  }
+  h2 {
+    color: #9a3412;
+    border-bottom: 2px solid #fdba74;
+  }
+  li {
+    background: white;
+    margin: 6px 0;
+    padding: 8px;
+    border-radius: 8px;
+    list-style: none;
+  }
+</style>
+
+<h1>My Recipe: Pancakes</h1>
+<p>Easy pancakes, ready in 15 minutes.</p>
+
+<h2>Ingredients</h2>
+<ul>
+  <li>2 eggs</li>
+  <li>1 cup of flour</li>
+  <li>1 cup of milk</li>
+</ul>
+`} />
+
+## JavaScript: the behavior
+
+### What is JavaScript?
+
+**JavaScript** (JS) is a real **programming language**. It makes a page **interactive**: it can react when the user clicks or types, change the content of the page, do calculations, and get data from the internet.
+
+```js
+button.addEventListener("click", () => {
+  alert("Hello!");
+});
+```
+
+This code means: "when the button is clicked, show a message that says Hello!"
+
+### What do we use JavaScript for?
+
+- Reacting to **clicks**, **typing** and **scrolling**
+- **Showing and hiding** things (menus, pop-ups, tabs)
+- **Checking forms** before sending them (is the email valid?)
+- **Changing the page** without reloading it
+- Doing **calculations**
+- Loading **data** from a server (weather, messages, news)
+
+### What can we build with JavaScript?
+
+- A counter or a calculator
+- A dark / light mode button
+- An image slider
+- A to-do list app
+- A quiz game
+- A shopping cart
+
+Preview this example and click the button:
+
+<Playground height={340} code={`
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 30px; }
+  button { font-size: 20px; padding: 10px 24px; cursor: pointer; }
+  #count { font-size: 60px; font-weight: bold; color: #c026d3; }
+</style>
+
+<p>You clicked:</p>
+<div id="count">0</div>
+<button id="btn">Click me</button>
+
+<script>
+  let count = 0;
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", () => {
+    count = count + 1;
+    document.getElementById("count").textContent = count;
+  });
+</script>
+`} />
+
+## How they work together
+
+When you open a website, this is what happens:
+
+1. The browser **downloads** the HTML file.
+2. It reads the HTML and builds the **structure** of the page.
+3. The HTML says which **CSS** files to load, so the browser applies the styles.
+4. The HTML says which **JavaScript** files to load, so the browser runs the code.
+5. You see the final page and can interact with it.
+
+A website is usually organized in three files that are connected together:
+
+```text
+my-website/
+├── index.html    ← the structure
+├── style.css     ← the look
+└── script.js     ← the behavior
+```
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Website</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Hello!</h1>
+    <script src="script.js"></script>
+  </body>
+</html>
+```
+
+<Callout type="note" title="Remember">
+- **HTML** = what is on the page
+- **CSS** = how it looks
+- **JavaScript** = what it does
+
+We always start with **HTML**. That is the next module.
+</Callout>

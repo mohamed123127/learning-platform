@@ -1,0 +1,1620 @@
+## 2.1. Introduction to HTML
+
+### What is HTML?
+
+**HTML** (HyperText Markup Language) is the language used to create the **content and structure** of web pages.
+
+- **HyperText** means text that contains **links** to other pages.
+- **Markup** means we **mark** (label) each part of the content with **tags**, so the browser knows what it is.
+- **Language** means it has its own rules (syntax).
+
+Example: we tell the browser "this is a title" and "this is a paragraph":
+
+<Playground height={140} code={`
+<h1>Hello, I am Adam</h1>
+<p>I am learning web development.</p>
+`} />
+
+### Why do we use HTML?
+
+Every web page needs HTML. Without it, the browser has nothing to show. We use HTML to:
+
+- **Organize** content into titles, paragraphs, lists, tables and sections
+- **Add media**: images, videos and audio
+- **Connect pages** together with links
+- **Collect information** from users with forms
+- **Help search engines** (like Google) and **screen readers** (for blind users) understand the page
+
+### HTML vs CSS vs JavaScript
+
+You saw this in Module 1. Here is a short reminder:
+
+| | HTML | CSS | JavaScript |
+| --- | --- | --- | --- |
+| Role | Structure and content | Style and layout | Behavior and interaction |
+| Example | A button exists | The button is pink and rounded | Clicking the button shows a message |
+| Type | Markup language | Style sheet language | Programming language |
+
+The same button with all three:
+
+<Playground height={240} code={`
+<!-- HTML: the button exists -->
+<button id="hello">Say hello</button>
+
+<!-- CSS: the button is pink and rounded -->
+<style>
+  #hello { background: hotpink; color: white; border: none; padding: 10px 20px; border-radius: 20px; }
+</style>
+
+<!-- JavaScript: clicking shows a message -->
+<script>
+  document.getElementById("hello").onclick = () => alert("Hello!");
+</script>
+`} />
+
+### How browsers interpret HTML
+
+When you open an HTML file, the browser:
+
+1. **Reads** the file from top to bottom.
+2. **Recognizes** the tags (`<h1>`, `<p>`, `<img>`…).
+3. **Builds a tree** of all the elements, called the **DOM** (Document Object Model).
+4. **Displays** (renders) the page on the screen.
+
+The browser **never shows the tags themselves**, only the content, displayed the way each tag says.
+
+```html
+<h1>Big title</h1>
+<p>Normal text</p>
+```
+
+The browser shows "Big title" in large bold text and "Normal text" in regular text. The `<h1>` and `<p>` don't appear on the page.
+
+<Callout type="tip">
+The browser is very forgiving. If you make a mistake (for example, you forget to close a tag), it tries to guess what you meant. The page may still look right, but it can break in strange ways later. Always write correct HTML.
+</Callout>
+
+## 2.2. HTML Syntax and Basic Concepts
+
+### HTML Tags
+
+A **tag** is a keyword written between angle brackets `< >`. Most tags come in pairs:
+
+- **Opening tag**: `<p>`
+- **Closing tag**: `</p>` (same name with a `/`)
+
+```html
+<p>This is a paragraph.</p>
+```
+
+Some common tags:
+
+| Tag | Meaning |
+| --- | --- |
+| `<h1>` | Main heading |
+| `<p>` | Paragraph |
+| `<a>` | Link |
+| `<img>` | Image |
+| `<ul>` | List |
+| `<button>` | Button |
+
+### HTML Elements
+
+An **element** is the **whole thing**: opening tag + content + closing tag.
+
+```html
+<p>Hello world</p>
+```
+
+```text
+<p>          Hello world      </p>
+└ opening    └ content        └ closing
+   tag                           tag
+└─────────────── element ─────────────┘
+```
+
+So `<p>` is a **tag**, and `<p>Hello world</p>` is an **element**.
+
+### HTML Attributes
+
+**Attributes** give **extra information** about an element. They are written **inside the opening tag**, as `name="value"`.
+
+```html
+<a href="https://google.com">Go to Google</a>
+<img src="cat.jpg" alt="A sleeping cat">
+```
+
+- `href` tells the link **where to go**.
+- `src` tells the image **which file to show**.
+- `alt` describes the image in words.
+
+An element can have several attributes, separated by spaces:
+
+<Playground height={160} code={`
+<p title="I am a tooltip!" style="color: purple;">
+  Move your mouse over this text.
+</p>
+`} />
+
+### Types of HTML Elements (Paired and Void Elements)
+
+**Paired elements** have an opening and a closing tag, with content between them:
+
+```html
+<h1>Title</h1>
+<p>Paragraph</p>
+<button>Click</button>
+```
+
+**Void elements** (also called **empty** or **self-closing** elements) have **no content** and **no closing tag**:
+
+```html
+<br>
+<hr>
+<img src="photo.jpg" alt="My photo">
+<input type="text">
+<meta charset="UTF-8">
+```
+
+<Callout type="note">
+You may see void elements written as `<br />` with a slash. Both `<br>` and `<br />` are correct in HTML.
+</Callout>
+
+### Nesting HTML Elements
+
+**Nesting** means putting elements **inside** other elements. The inner element is the **child**, the outer one is the **parent**.
+
+<Playground height={160} code={`
+<p>I love <strong>pizza</strong> and <em>pasta</em>.</p>
+
+<ul>
+  <li>Item <strong>one</strong></li>
+  <li>Item two</li>
+</ul>
+`} />
+
+**Rule:** the element you open **last** must be closed **first**, like boxes inside boxes.
+
+```html
+<!-- ✅ Correct -->
+<p>I love <strong>pizza</strong></p>
+
+<!-- ❌ Wrong: strong is closed after p -->
+<p>I love <strong>pizza</p></strong>
+```
+
+### HTML Comments
+
+A **comment** is a note for developers. The browser **ignores** it, so it is not shown on the page.
+
+```html
+<!-- This is a comment -->
+<p>This text is visible.</p>
+
+<!--
+  Comments can also be
+  on several lines.
+-->
+```
+
+Use comments to explain your code or to temporarily hide some HTML:
+
+<Playground height={170} code={`
+<h1>My page</h1>
+<!-- <p>This paragraph is hidden for now.</p> -->
+<p>This paragraph is visible.</p>
+`} />
+
+## 2.3. Basic HTML Document Structure
+
+Every HTML page follows the same basic structure:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Page</title>
+  </head>
+  <body>
+    <h1>Hello world!</h1>
+    <p>This is my first web page.</p>
+  </body>
+</html>
+```
+
+<Callout type="tip">
+In VS Code, type `!` then press **Tab** (or Enter) in an empty `.html` file. VS Code writes this whole structure for you.
+</Callout>
+
+### `<!DOCTYPE html>`
+
+The very first line. It tells the browser: **"this document is written in modern HTML (HTML5)"**.
+
+```html
+<!DOCTYPE html>
+```
+
+- It is **not** a tag. It is a declaration.
+- It must be the **first line** of the file.
+- Without it, browsers may display the page in an old "quirks mode".
+
+### The `<html>` Element
+
+The **root** element. It wraps **everything** else on the page (except the doctype).
+
+```html
+<html lang="en">
+  ...everything goes here...
+</html>
+```
+
+The `lang` attribute gives the **language** of the page: `"en"` for English, `"fr"` for French, `"ar"` for Arabic. It helps screen readers and translators.
+
+### The `<head>` Element
+
+The `<head>` contains **information about the page** that is **not shown** inside the page itself:
+
+- The title shown in the browser tab
+- The character encoding
+- Links to CSS files
+- Information for search engines
+
+```html
+<head>
+  <meta charset="UTF-8">
+  <title>My Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+```
+
+### The `<body>` Element
+
+The `<body>` contains **everything you see** on the page: text, images, links, buttons, forms…
+
+```html
+<body>
+  <h1>Welcome</h1>
+  <img src="logo.png" alt="Logo">
+  <p>Everything visible goes in the body.</p>
+</body>
+```
+
+<Callout type="note">
+A page has **only one** `<head>` and **only one** `<body>`, both directly inside `<html>`.
+</Callout>
+
+### Meta Tags and Document Title
+
+**Meta tags** give information about the page. They go inside the `<head>`.
+
+```html
+<head>
+  <!-- Character encoding: supports all letters and emojis (é, ع, 😀) -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the page display correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- A short description, shown by Google under the title -->
+  <meta name="description" content="Adam's personal website and portfolio.">
+
+  <!-- The text in the browser tab -->
+  <title>Adam | Portfolio</title>
+</head>
+```
+
+The `<title>` is very important: it appears in the **browser tab**, in **bookmarks**, and as the **blue link** in Google results.
+
+## 2.4. Text Formatting and Content Elements
+
+### Headings: `<h1>` to `<h6>`
+
+HTML has **six levels** of headings. `<h1>` is the most important (and biggest), `<h6>` the least important.
+
+<Playground height={260} code={`
+<h1>Heading 1: page title</h1>
+<h2>Heading 2: section</h2>
+<h3>Heading 3: sub-section</h3>
+<h4>Heading 4</h4>
+<h5>Heading 5</h5>
+<h6>Heading 6</h6>
+`} />
+
+Rules:
+
+- Use **one** `<h1>` per page, for the main title.
+- **Don't skip levels**: after `<h2>`, use `<h3>`, not `<h5>`.
+- Choose headings for their **meaning**, not their size. (We change sizes with CSS.)
+
+Like a book: `<h1>` is the book title, `<h2>` the chapters, `<h3>` the parts of a chapter.
+
+### Paragraphs: `<p>`
+
+The `<p>` element creates a **paragraph** of text. The browser adds space above and below each paragraph.
+
+<Playground height={200} code={`
+<p>HTML is the first language of the web.</p>
+<p>CSS makes the page beautiful.</p>
+<p>
+  Extra    spaces   and
+  new lines in the code
+  are ignored by the browser!
+</p>
+`} />
+
+<Callout type="warning">
+Pressing Enter or adding many spaces in your code does **not** create new lines or spaces on the page. The browser shrinks them into a single space. Use `<p>` or `<br>` instead.
+</Callout>
+
+### Line Breaks: `<br>`
+
+The `<br>` element creates a **line break** (goes to the next line) **inside** the same paragraph. It is a void element: no closing tag.
+
+<Playground height={180} code={`
+<p>
+  Sunny Café<br>
+  12 Flower Street<br>
+  Algiers
+</p>
+`} />
+
+Use `<br>` for things where line breaks are part of the content: **addresses**, **poems**, **song lyrics**. Don't use it to add space between paragraphs.
+
+### Horizontal Rules: `<hr>`
+
+The `<hr>` element draws a **horizontal line**. It means a **change of topic** between two parts of the page. It is a void element.
+
+<Playground height={200} code={`
+<h2>Chapter 1</h2>
+<p>The story begins in a small village...</p>
+<hr>
+<h2>Chapter 2</h2>
+<p>Years later, in the big city...</p>
+`} />
+
+### Text Emphasis: `<strong>`, `<em>`
+
+- `<strong>` marks text as **important**. Browsers show it in **bold**.
+- `<em>` marks text with **emphasis** (stress, like when you say a word louder). Browsers show it in *italic*.
+
+<Playground height={170} code={`
+<p><strong>Warning:</strong> the oven is hot!</p>
+<p>I <em>really</em> want to learn HTML.</p>
+<p>You can <strong>combine <em>both</em></strong>.</p>
+`} />
+
+<Callout type="note">
+You might also see `<b>` (bold) and `<i>` (italic). They only change the look. `<strong>` and `<em>` also carry **meaning**, so screen readers can stress these words. Prefer `<strong>` and `<em>`.
+</Callout>
+
+## 2.5. HTML Containers and Layout Elements
+
+### `<div>` and `<span>`
+
+`<div>` and `<span>` are **containers**. They have **no special meaning**. We use them to **group** content, usually so we can style it with CSS.
+
+- `<div>` (division) groups **big blocks** of content.
+- `<span>` wraps **a small piece of text** inside a line.
+
+<Playground height={260} code={`
+<div style="background: #fde68a; padding: 12px;">
+  <h3>Product card</h3>
+  <p>Price: <span style="color: red; font-weight: bold;">$19</span></p>
+</div>
+
+<div style="background: #bfdbfe; padding: 12px;">
+  <h3>Another card</h3>
+  <p>Price: <span style="color: red; font-weight: bold;">$25</span></p>
+</div>
+`} />
+
+Think of `<div>` as a **box** that holds things, and `<span>` as a **highlighter pen** for words.
+
+### Block-Level vs Inline Elements
+
+Every element is either **block-level** or **inline**:
+
+| Block-level | Inline |
+| --- | --- |
+| Starts on a **new line** | Stays **on the same line** |
+| Takes the **full width** available | Takes **only the width** of its content |
+| `<div>`, `<p>`, `<h1>`–`<h6>`, `<ul>`, `<li>`, `<form>`, `<hr>` | `<span>`, `<a>`, `<strong>`, `<em>`, `<img>`, `<button>`, `<input>` |
+
+The colored borders below show how much space each element takes:
+
+<Playground height={280} code={`
+<style>
+  div, p { border: 2px solid blue; }
+  span, a, strong { border: 2px solid red; }
+</style>
+
+<div>I am a div (block)</div>
+<p>I am a paragraph (block)</p>
+
+<p>
+  This paragraph has
+  <span>a span</span>,
+  <a href="#">a link</a> and
+  <strong>strong text</strong>
+  — they are inline, so they stay on the same line.
+</p>
+`} />
+
+<Callout type="warning">
+A block element should **not** go inside an inline element. For example, don't put a `<div>` inside a `<span>`. The other way around is fine.
+</Callout>
+
+### HTML Element Nesting
+
+Containers let us build the **structure** of a page by nesting elements inside each other. Indentation (spaces at the start of the line) shows which element is inside which:
+
+<Playground height={330} code={`
+<div class="card">
+  <img src="https://picsum.photos/200/120" alt="Random landscape">
+  <div class="card-body">
+    <h3>Mountain trip</h3>
+    <p>A weekend in the <strong>mountains</strong>.</p>
+    <a href="#">Read more</a>
+  </div>
+</div>
+`} />
+
+The structure as a tree:
+
+```text
+div.card
+├── img
+└── div.card-body
+    ├── h3
+    ├── p
+    │   └── strong
+    └── a
+```
+
+## 2.6. HTML Lists
+
+### Unordered Lists: `<ul>`
+
+An **unordered list** is a list where the **order doesn't matter**. Items are shown with **bullets** (•).
+
+<Playground height={170} code={`
+<h3>Shopping list</h3>
+<ul>
+  <li>Bread</li>
+  <li>Milk</li>
+  <li>Eggs</li>
+</ul>
+`} />
+
+Examples: a shopping list, a list of features, a navigation menu.
+
+### Ordered Lists: `<ol>`
+
+An **ordered list** is a list where the **order matters**. Items are **numbered** automatically.
+
+<Playground height={230} code={`
+<h3>How to make tea</h3>
+<ol>
+  <li>Boil water</li>
+  <li>Put the tea bag in a cup</li>
+  <li>Pour the water</li>
+  <li>Wait 3 minutes</li>
+</ol>
+
+<ol type="A" start="3">
+  <li>Starts at C, with letters</li>
+  <li>Then D</li>
+</ol>
+`} />
+
+Useful attributes:
+
+- `type="1"`, `"A"`, `"a"`, `"I"`, `"i"`: the kind of numbering
+- `start="5"`: the first number
+- `reversed`: counts down
+
+Examples: steps of a recipe, a top 10, instructions.
+
+### List Items: `<li>`
+
+Each item of a list goes in an `<li>` (list item) element. `<li>` must be **directly inside** a `<ul>` or `<ol>`.
+
+A list item can contain other elements, **even another list** (a nested list):
+
+<Playground height={260} code={`
+<ul>
+  <li>Front-end
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </li>
+  <li>Back-end
+    <ul>
+      <li>Node.js</li>
+      <li>Databases</li>
+    </ul>
+  </li>
+</ul>
+`} />
+
+## 2.7. HTML Links and Navigation
+
+### Hyperlinks: `<a>`
+
+The `<a>` (anchor) element creates a **link**. When the user clicks it, the browser goes to another page or another place in the page.
+
+```html
+<a href="https://www.wikipedia.org">Visit Wikipedia</a>
+```
+
+- The **text between the tags** is what the user sees and clicks.
+- The `href` attribute is **where the link goes**.
+
+Links are what make the web a "**web**": pages connected to each other.
+
+### The `href` Attribute
+
+`href` (hypertext reference) is the **destination** of the link. It can be:
+
+| `href` value | Goes to |
+| --- | --- |
+| `https://google.com` | Another website |
+| `about.html` | Another page of your website |
+| `#contact` | A section of the same page (with `id="contact"`) |
+| `mailto:adam@example.com` | Opens the email app |
+| `tel:+213555123456` | Calls a phone number (on phones) |
+
+<Playground height={330} code={`
+<a href="#bottom">Go to the bottom ⬇</a>
+
+<p style="height: 400px;">(A lot of content here...)</p>
+
+<h2 id="bottom">The bottom</h2>
+<p>
+  <a href="mailto:adam@example.com">Send me an email</a><br>
+  <a href="tel:+213555123456">Call me</a>
+</p>
+`} />
+
+### Internal and External Links
+
+- **Internal links** go to pages **of your own website**. We use relative paths:
+
+```html
+<a href="about.html">About me</a>
+<a href="projects/game.html">My game</a>
+```
+
+- **External links** go to **other websites**. We use the full URL (with `https://`):
+
+```html
+<a href="https://github.com">GitHub</a>
+```
+
+For external links, we often add `target="_blank"` to open them in a **new tab**, so the user doesn't leave our website:
+
+```html
+<a href="https://github.com" target="_blank">GitHub (new tab)</a>
+```
+
+### Navigation: `<nav>`
+
+The `<nav>` element wraps the **main navigation links** of a page: the menu that lets users move around the website.
+
+```html
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+```
+
+`<nav>` looks the same as a `<div>`, but it **tells** the browser, search engines and screen readers "this is the navigation". Screen reader users can jump straight to it.
+
+### Navigation Menus
+
+A navigation menu is usually built as a **list of links** inside `<nav>`, because a menu **is** a list of choices:
+
+<Playground height={260} code={`
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+  /* A preview of what CSS can do with it (CSS module!) */
+  nav ul { display: flex; gap: 20px; list-style: none; padding: 12px; background: #1e293b; }
+  nav a { color: white; text-decoration: none; }
+</style>
+`} />
+
+## 2.8. HTML Images and Media
+
+### Images: `<img>`
+
+The `<img>` element shows an **image**. It is a **void element** (no closing tag).
+
+<Playground height={240} code={`
+<h3>My favorite place</h3>
+<img src="https://picsum.photos/id/1018/400/200" alt="Mountains under a blue sky">
+`} />
+
+### Image Attributes: `src`, `alt`, `width`, `height`
+
+| Attribute | Meaning | Required? |
+| --- | --- | --- |
+| `src` | The **path** (address) of the image file | ✅ Yes |
+| `alt` | A **text description** of the image | ✅ Yes |
+| `width` | The width in pixels | Recommended |
+| `height` | The height in pixels | Recommended |
+
+<Playground height={280} code={`
+<img
+  src="https://picsum.photos/id/237/300/200"
+  alt="A black puppy looking at the camera"
+  width="300"
+  height="200"
+>
+
+<!-- If the image can't load, the alt text is shown instead: -->
+<img src="wrong-name.jpg" alt="This image is missing" width="200" height="100">
+`} />
+
+The `alt` text is used when:
+
+- The image **can't load** (wrong path, slow internet)
+- A **blind user** uses a screen reader, which reads the `alt` aloud
+- **Google** wants to understand what the image shows
+
+Setting `width` and `height` lets the browser **reserve the space** before the image loads, so the page doesn't "jump".
+
+### Relative and Absolute Paths
+
+A **path** tells the browser where to find a file.
+
+An **absolute path** is the **full address**, starting with `https://`. It works from anywhere:
+
+```html
+<img src="https://example.com/images/logo.png" alt="Logo">
+```
+
+A **relative path** is the address **relative to the current HTML file**. We use it for files in our own project.
+
+Imagine this project:
+
+```text
+my-website/
+├── index.html
+├── about.html
+├── images/
+│   └── logo.png
+└── pages/
+    └── contact.html
+```
+
+| From | To | Relative path |
+| --- | --- | --- |
+| `index.html` | `about.html` | `about.html` |
+| `index.html` | `logo.png` | `images/logo.png` |
+| `pages/contact.html` | `logo.png` | `../images/logo.png` |
+| `pages/contact.html` | `index.html` | `../index.html` |
+
+`../` means "**go up one folder**".
+
+```html
+<!-- in index.html -->
+<img src="images/logo.png" alt="Logo">
+
+<!-- in pages/contact.html -->
+<img src="../images/logo.png" alt="Logo">
+```
+
+### Introduction to Audio and Video Elements
+
+`<audio>` plays sound, and `<video>` plays a video. The `controls` attribute shows the play / pause / volume buttons.
+
+<Playground height={320} code={`
+<h3>Video</h3>
+<video
+  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  controls
+  width="320"
+></video>
+
+<h3>Audio</h3>
+<audio
+  src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+  controls
+></audio>
+`} />
+
+Useful attributes:
+
+- `controls`: show the player buttons
+- `autoplay`: start playing automatically (browsers only allow it if `muted` is also set)
+- `muted`: start without sound
+- `loop`: play again when it ends
+- `poster="image.jpg"` (video only): image shown before the video starts
+
+## 2.9. Semantic HTML
+
+### What is Semantic HTML?
+
+**Semantic** means "**related to meaning**". Semantic HTML means choosing elements that **describe the meaning** of the content, not just how it looks.
+
+For example, `<nav>` says "this is navigation" and `<footer>` says "this is the bottom of the page". A `<div>` says nothing at all.
+
+Why it matters:
+
+- **Accessibility**: screen readers understand the page and can jump between parts.
+- **SEO**: Google understands the page better, which helps it rank higher.
+- **Readability**: other developers (and you, later) understand the code faster.
+
+### Semantic vs Non-Semantic Elements
+
+| Non-semantic (no meaning) | Semantic (has meaning) |
+| --- | --- |
+| `<div>`, `<span>` | `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`, `<h1>`, `<p>`, `<ul>`, `<form>`… |
+
+The same page, written two ways:
+
+```html
+<!-- ❌ Non-semantic: everything is a div -->
+<div class="top">
+  <div class="menu">...</div>
+</div>
+<div class="content">...</div>
+<div class="bottom">...</div>
+```
+
+```html
+<!-- ✅ Semantic: each element says what it is -->
+<header>
+  <nav>...</nav>
+</header>
+<main>...</main>
+<footer>...</footer>
+```
+
+Both look exactly the same in the browser, but the second one is much clearer.
+
+### Structural Elements
+
+These elements describe the **main parts** of a page:
+
+```text
+┌─────────────────────────────────┐
+│ header                          │
+│   nav                           │
+├─────────────────────┬───────────┤
+│ main                │ aside     │
+│   section           │           │
+│     article         │           │
+│     article         │           │
+├─────────────────────┴───────────┤
+│ footer                          │
+└─────────────────────────────────┘
+```
+
+### `<header>`
+
+The **top part** of the page (or of a section): usually the logo, the site name and the menu.
+
+```html
+<header>
+  <h1>Sunny Café</h1>
+  <p>Fresh coffee, every morning.</p>
+</header>
+```
+
+### `<nav>`
+
+The **main navigation links** (seen in 2.7).
+
+```html
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#contact">Contact</a>
+</nav>
+```
+
+### `<main>`
+
+The **main content** of the page, the part that is unique to this page. Use **only one** `<main>` per page.
+
+```html
+<main>
+  <h2>Our Menu</h2>
+  ...
+</main>
+```
+
+### `<section>`
+
+A **thematic group** of content, usually with its own heading. For example: "About", "Services", "Contact".
+
+```html
+<section>
+  <h2>Our Services</h2>
+  <p>We offer coffee, tea and pastries.</p>
+</section>
+```
+
+### `<article>`
+
+**Independent content** that makes sense **on its own**, even if you took it out of the page: a blog post, a news article, a product card, a comment.
+
+```html
+<article>
+  <h3>How to make the perfect espresso</h3>
+  <p>Published on 5 December 2026</p>
+  <p>First, choose good coffee beans...</p>
+</article>
+```
+
+<Callout type="tip" title="section or article?">
+Ask yourself: "Could I share this alone, on another website?" If yes, use `<article>`. If it is just one part of the page, use `<section>`.
+</Callout>
+
+### `<aside>`
+
+Content **related** to the main content but **not essential**: a sidebar, "related articles", ads, a fun fact.
+
+```html
+<aside>
+  <h3>Did you know?</h3>
+  <p>Coffee was discovered in Ethiopia.</p>
+</aside>
+```
+
+### `<footer>`
+
+The **bottom part** of the page (or of a section): copyright, contact info, social links.
+
+```html
+<footer>
+  <p>© 2026 Sunny Café. All rights reserved.</p>
+</footer>
+```
+
+A complete semantic page:
+
+<Playground height={420} code={`
+<header>
+  <h1>My Blog</h1>
+  <nav>
+    <a href="#">Home</a> |
+    <a href="#">Articles</a> |
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Latest articles</h2>
+    <article>
+      <h3>My first week learning HTML</h3>
+      <p>This week I learned about tags and elements...</p>
+    </article>
+    <article>
+      <h3>Why semantic HTML matters</h3>
+      <p>Semantic elements give meaning to our pages...</p>
+    </article>
+  </section>
+
+  <aside>
+    <h3>About me</h3>
+    <p>I am a student learning web development.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>© 2026 My Blog</p>
+</footer>
+`} />
+
+## 2.10. HTML Forms and User Input
+
+### Introduction to HTML Forms: `<form>`
+
+A **form** lets the user **send information**: log in, sign up, search, send a message, buy something.
+
+The `<form>` element **wraps** all the fields of the form:
+
+<Playground height={200} code={`
+<form>
+  <label for="search">Search:</label>
+  <input id="search" type="text" placeholder="Type something...">
+  <button type="submit">Go</button>
+</form>
+`} />
+
+Examples of forms on the web: the Google search box, a login page, a contact form, a checkout page.
+
+### Input Elements: `<input>`
+
+`<input>` is the most used form element. It creates a **field** where the user can type or choose something. It is a **void element**.
+
+```html
+<input type="text" name="username">
+```
+
+The `type` attribute decides **what kind of field** it is.
+
+### Input Types
+
+<Playground height={460} code={`
+<form>
+  <p>Text: <input type="text" placeholder="Your name"></p>
+  <p>Email: <input type="email" placeholder="you@example.com"></p>
+  <p>Password: <input type="password" placeholder="••••••"></p>
+  <p>Number: <input type="number" min="1" max="10"></p>
+  <p>Date: <input type="date"></p>
+  <p>Color: <input type="color"></p>
+  <p>Range: <input type="range" min="0" max="100"></p>
+  <p>File: <input type="file"></p>
+  <p>
+    Checkbox (several choices):
+    <input type="checkbox" id="html"> <label for="html">HTML</label>
+    <input type="checkbox" id="css"> <label for="css">CSS</label>
+  </p>
+  <p>
+    Radio (one choice):
+    <input type="radio" name="level" id="beginner"> <label for="beginner">Beginner</label>
+    <input type="radio" name="level" id="expert"> <label for="expert">Expert</label>
+  </p>
+</form>
+`} />
+
+| Type | Used for |
+| --- | --- |
+| `text` | Short text (name, city) |
+| `email` | Email address (checks for `@`) |
+| `password` | Password (hides the characters) |
+| `number` | Numbers only |
+| `date` | A date picker |
+| `checkbox` | Choose **several** options |
+| `radio` | Choose **one** option (radios with the same `name` form a group) |
+| `file` | Upload a file |
+| `color` | Pick a color |
+| `range` | A slider |
+
+### Labels: `<label>`
+
+A `<label>` is the **text that describes** a field. Connect it to the field with `for`, which must match the field's `id`:
+
+<Playground height={200} code={`
+<label for="email">Email address</label>
+<input type="email" id="email">
+
+<br><br>
+
+<input type="checkbox" id="terms">
+<label for="terms">I accept the terms (click this text!)</label>
+`} />
+
+Benefits:
+
+- Clicking the label **focuses** the field (or checks the checkbox). Easier to use, especially on phones.
+- Screen readers **read the label** when the field is selected.
+
+### Buttons: `<button>`
+
+The `<button>` element creates a clickable **button**. Its `type` decides what it does:
+
+| `type` | What it does |
+| --- | --- |
+| `submit` | **Sends** the form (default inside a form) |
+| `reset` | **Clears** all fields of the form |
+| `button` | Does **nothing** by itself, used with JavaScript |
+
+<Playground height={170} code={`
+<form>
+  <input type="text" placeholder="Write something, then Reset">
+  <button type="reset">Reset</button>
+  <button type="button" onclick="alert('Hi!')">Say hi</button>
+</form>
+`} />
+
+### Text Areas: `<textarea>`
+
+A `<textarea>` is a field for **long text** on several lines, like a message or a comment. Unlike `<input>`, it has a closing tag.
+
+<Playground height={200} code={`
+<label for="msg">Your message:</label><br>
+<textarea id="msg" rows="5" cols="40" placeholder="Write your message here..."></textarea>
+`} />
+
+- `rows`: visible number of lines
+- `cols`: visible width in characters
+
+### Dropdown Lists: `<select>`, `<option>`
+
+`<select>` creates a **dropdown list**. Each choice is an `<option>`.
+
+<Playground height={200} code={`
+<label for="country">Country:</label>
+<select id="country" name="country">
+  <option value="">-- Choose --</option>
+  <option value="dz">Algeria</option>
+  <option value="ma">Morocco</option>
+  <option value="tn" selected>Tunisia</option>
+</select>
+`} />
+
+- The **text** between the tags is what the user sees.
+- The `value` is what is **sent** with the form.
+- `selected` chooses the option by default.
+
+### Form Attributes: `action`, `method`, `required`, `name`
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `action` | `<form>` | The **URL** where the data is sent |
+| `method` | `<form>` | **How** it is sent: `get` (in the URL, for searches) or `post` (hidden, for logins and personal data) |
+| `name` | fields | The **name** of the data sent. Without `name`, a field is **not sent**! |
+| `required` | fields | The field **must be filled** before sending |
+
+```html
+<form action="/signup" method="post">
+  <input type="text" name="username" required>
+  <input type="password" name="password" required>
+  <button type="submit">Sign up</button>
+</form>
+```
+
+When the user sends this form, the server receives: `username=adam&password=1234`.
+
+Try to send this form while it is empty:
+
+<Playground height={220} code={`
+<form>
+  <label for="u">Username (required):</label><br>
+  <input id="u" type="text" name="username" required><br><br>
+
+  <label for="e">Email (required):</label><br>
+  <input id="e" type="email" name="email" required><br><br>
+
+  <button type="submit">Send</button>
+</form>
+`} />
+
+## 2.11. HTML Attributes and Additional Concepts
+
+### Global Attributes: `id`, `class`, `title`
+
+**Global attributes** can be used on **any** element.
+
+- `id`: a **unique** name for **one** element. Two elements can't have the same `id`. Used for links (`#id`), labels and JavaScript.
+- `class`: a **group name**. Many elements can share the same class, and one element can have several classes (separated by spaces). Used mostly for CSS.
+- `title`: extra information shown as a **tooltip** when the mouse is over the element.
+
+<Playground height={260} code={`
+<style>
+  .highlight { background: yellow; }
+  .big { font-size: 24px; }
+  #special { color: red; }
+</style>
+
+<p class="highlight">I have the class "highlight".</p>
+<p class="highlight big">I have two classes: "highlight" and "big".</p>
+<p id="special">I am the only one with the id "special".</p>
+<p title="Surprise! 🎉">Hover over me to see my title.</p>
+`} />
+
+<Callout type="tip">
+Remember: **`id` is like your ID card number** (unique), **`class` is like your class at school** (shared by many students).
+</Callout>
+
+### Common Attributes: `target`, `placeholder`, `disabled`
+
+- `target` (on `<a>`): **where** to open the link. `_blank` = new tab.
+- `placeholder` (on inputs): **hint text** shown in an empty field.
+- `disabled` (on inputs and buttons): the element **can't be used**, and it is grayed out.
+
+<Playground height={200} code={`
+<a href="https://developer.mozilla.org" target="_blank">MDN (opens in a new tab)</a>
+<br><br>
+<input type="text" placeholder="e.g. Adam">
+<br><br>
+<input type="text" value="Can't change me" disabled>
+<button disabled>Disabled button</button>
+`} />
+
+### Boolean Attributes
+
+A **boolean attribute** is either **on** or **off**. If it is **written**, it is on. If it is **not written**, it is off. It doesn't need a value.
+
+```html
+<input type="checkbox" checked>   <!-- checked -->
+<input type="checkbox">           <!-- not checked -->
+
+<button disabled>Off</button>
+<input type="email" required>
+<video src="movie.mp4" controls autoplay muted loop></video>
+```
+
+Common boolean attributes: `checked`, `disabled`, `required`, `selected`, `readonly`, `controls`, `autoplay`, `muted`, `loop`.
+
+<Callout type="warning">
+`disabled="false"` does **not** turn it off! The attribute is still written, so the element is still disabled. To turn it off, remove the attribute completely.
+</Callout>
+
+### HTML Entities and Special Characters
+
+Some characters have a special meaning in HTML. For example, `<` starts a tag. To **show** these characters on the page, we use **entities**: codes that start with `&` and end with `;`.
+
+| Character | Entity | Name |
+| --- | --- | --- |
+| `<` | `&lt;` | less than |
+| `>` | `&gt;` | greater than |
+| `&` | `&amp;` | ampersand |
+| `"` | `&quot;` | quote |
+| `©` | `&copy;` | copyright |
+| (space) | `&nbsp;` | non-breaking space |
+
+<Playground height={180} code={`
+<p>In HTML, a paragraph is written &lt;p&gt;...&lt;/p&gt;</p>
+<p>Tom &amp; Jerry</p>
+<p>&copy; 2026 My Website</p>
+<p>10&nbsp;km (these two never split onto two lines)</p>
+`} />
+
+<Callout type="note">
+Thanks to `<meta charset="UTF-8">`, you can type most characters directly: é, ü, ع, 😀. You only **need** entities for `<`, `>` and `&`.
+</Callout>
+
+### Data Attributes (`data-*`)
+
+**Data attributes** let you store **your own custom information** on an element. The name must start with `data-`.
+
+```html
+<li data-price="2.50" data-category="drink">Espresso</li>
+<button data-product-id="42">Add to cart</button>
+```
+
+They are **not shown** on the page. They are mostly used by **JavaScript** to read extra information about an element. (Remember the Sunny Café "Add" buttons in Module 1? They used `data-name`!)
+
+<Playground height={200} code={`
+<button data-fruit="🍎 Apple">Fruit 1</button>
+<button data-fruit="🍌 Banana">Fruit 2</button>
+<p id="result">Click a button</p>
+
+<script>
+  document.querySelectorAll("button").forEach((btn) => {
+    btn.onclick = () => {
+      document.getElementById("result").textContent = "You chose: " + btn.dataset.fruit;
+    };
+  });
+</script>
+`} />
+
+## 2.12. HTML Best Practices and Accessibility
+
+### Proper HTML Indentation
+
+**Indentation** means adding spaces at the start of a line to show that an element is **inside** another. Each level of nesting = **2 spaces** (or 4, just be consistent).
+
+```html
+<!-- ❌ Hard to read -->
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+</ul>
+
+<!-- ✅ Easy to read -->
+<ul>
+  <li><a href="#">Home</a></li>
+  <li><a href="#">About</a></li>
+</ul>
+```
+
+<Callout type="tip">
+In VS Code, right-click → **Format Document** (or `Shift + Alt + F`) indents your code automatically.
+</Callout>
+
+### Writing Clean and Readable Code
+
+- Write tag and attribute names in **lowercase**: `<p>`, not `<P>`.
+- Always put attribute values in **double quotes**: `class="title"`.
+- Use **meaningful** `id` and `class` names: `class="product-card"`, not `class="box1"`.
+- Use **semantic** elements instead of `<div>` when one exists.
+- Add **comments** to explain big parts of the page.
+- Keep **one element per line** for block elements.
+
+```html
+<!-- ❌ -->
+<DIV CLASS=a1><H1>shop</H1><P>welcome</P></DIV>
+
+<!-- ✅ -->
+<!-- Shop introduction -->
+<section class="shop-intro">
+  <h1>Shop</h1>
+  <p>Welcome</p>
+</section>
+```
+
+### Correct Element Nesting
+
+- Close elements in the **reverse order** you opened them.
+- Put `<li>` **only** inside `<ul>` or `<ol>`.
+- Don't put **block** elements inside **inline** elements.
+- Don't put a `<p>` inside another `<p>`.
+- Don't put a link `<a>` inside another link.
+
+```html
+<!-- ❌ Wrong -->
+<p><strong>Hello</p></strong>
+<ul><p>Item</p></ul>
+<span><div>Box</div></span>
+
+<!-- ✅ Correct -->
+<p><strong>Hello</strong></p>
+<ul><li>Item</li></ul>
+<div><span>Text</span></div>
+```
+
+### Image Accessibility (`alt`)
+
+Always write an `alt` that describes **what the image shows** and **why it is there**.
+
+```html
+<!-- ❌ Missing or useless -->
+<img src="dog.jpg">
+<img src="dog.jpg" alt="image">
+
+<!-- ✅ Helpful -->
+<img src="dog.jpg" alt="A golden retriever catching a ball in the park">
+
+<!-- ✅ Decorative image (just for design): empty alt, so screen readers skip it -->
+<img src="divider.png" alt="">
+```
+
+### Form Accessibility
+
+- Give **every field** a `<label>` connected with `for` and `id`.
+- Use the **right input type** (`email`, `tel`, `number`): phones show the right keyboard.
+- Mark required fields with `required` **and** tell the user in the label.
+- Use a real `<button>` to send, not a clickable `<div>`.
+
+```html
+<!-- ❌ -->
+<p>Email</p>
+<input type="text">
+<div onclick="send()">Send</div>
+
+<!-- ✅ -->
+<label for="email">Email (required)</label>
+<input type="email" id="email" name="email" required>
+<button type="submit">Send</button>
+```
+
+### HTML Validation
+
+**Validation** means checking your HTML for mistakes: missing closing tags, wrong nesting, missing `alt`, duplicate `id`s…
+
+Use the free **W3C Validator**: [validator.w3.org](https://validator.w3.org/#validate_by_input)
+
+1. Open the validator.
+2. Choose **Validate by Direct Input**.
+3. Paste your HTML and click **Check**.
+4. Fix the errors one by one, starting from the first.
+
+```html
+<!-- The validator would report 3 errors here. Can you find them? -->
+<img src="cat.jpg">
+<p>Hello <strong>world</p></strong>
+<p id="info">One</p>
+<p id="info">Two</p>
+```
+
+<Callout type="note" title="Answers">
+1. The image has no `alt`. 2. `<strong>` and `<p>` are closed in the wrong order. 3. The `id` "info" is used twice.
+</Callout>
+
+## 2.13. HTML Development Environment
+
+### Introduction to Visual Studio Code
+
+**Visual Studio Code** (VS Code) is a free **code editor** made by Microsoft. It is the most popular editor for web development.
+
+- Download it from [code.visualstudio.com](https://code.visualstudio.com).
+- It **colors** your code (syntax highlighting) so it is easier to read.
+- It **suggests** tags and attributes while you type (autocomplete).
+- It closes tags for you.
+
+Useful extensions to install (Extensions icon in the left bar):
+
+- **Live Server**: opens your page in the browser and refreshes it automatically every time you save.
+- **Prettier**: formats your code neatly.
+
+### Creating HTML Files
+
+1. In VS Code, open your project folder: **File → Open Folder**.
+2. Click the **New File** icon and name it `index.html`.
+3. Type `!` and press **Tab**: the basic structure appears.
+4. Write your content in the `<body>`.
+5. Save with `Ctrl + S` (`Cmd + S` on Mac).
+
+<Callout type="tip">
+Name your main page **`index.html`**. Web servers open `index.html` automatically when someone visits your website. Use **lowercase** names **without spaces**: `about-me.html`, not `About Me.html`.
+</Callout>
+
+### Project Folder Structure
+
+Keep your project **organized** from the start:
+
+```text
+my-portfolio/
+├── index.html        ← home page
+├── about.html
+├── contact.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── images/
+    ├── profile.jpg
+    └── project-1.png
+```
+
+- **One folder** for the whole project.
+- Separate **folders** for CSS, JavaScript and images.
+- HTML pages at the **root** of the project.
+
+### Opening HTML Pages in a Browser
+
+There are two ways:
+
+1. **Double-click** the `.html` file in your file explorer. It opens in your default browser. After each change, save and **refresh** the browser (`F5` or `Ctrl + R`).
+2. With the **Live Server** extension: right-click the file in VS Code → **Open with Live Server**. The page refreshes **automatically** when you save.
+
+### Introduction to Browser Developer Tools
+
+Every browser has **Developer Tools** (DevTools) to inspect any web page. Open them with:
+
+- `F12`, or
+- `Ctrl + Shift + I` (`Cmd + Option + I` on Mac), or
+- Right-click an element → **Inspect**
+
+The most useful tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Elements** | The HTML of the page (the DOM). Click an element to see it highlighted on the page, and edit it live! |
+| **Console** | Errors and messages from JavaScript |
+| **Network** | All the files the page downloads |
+
+<Callout type="tip" title="Try it now">
+Right-click this paragraph → **Inspect**. Find the `<p>` element, double-click its text, change it, and press Enter. The page changes! (Only on your screen. Refresh and it comes back.)
+</Callout>
+
+## 2.14. Practical Application
+
+Time to use everything you learned! We will build a **personal portfolio website** step by step.
+
+### Building a Personal Portfolio Website
+
+A **portfolio** is a website that presents **you** and **your work**. Our portfolio will have:
+
+- A header with your name and a navigation menu
+- An "About me" section with your photo
+- A list of your skills
+- Your projects
+- A contact form
+- A footer
+
+Create a folder `my-portfolio` with an `index.html` file and an `images` folder.
+
+### Structuring a Webpage Using HTML
+
+Start with the basic structure and the semantic layout:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Adam, a web development student.">
+    <title>Adam | Portfolio</title>
+  </head>
+  <body>
+    <header>
+      <!-- name + navigation -->
+    </header>
+
+    <main>
+      <section id="about"><!-- about me --></section>
+      <section id="skills"><!-- skills --></section>
+      <section id="projects"><!-- projects --></section>
+      <section id="contact"><!-- contact form --></section>
+    </main>
+
+    <footer>
+      <!-- copyright -->
+    </footer>
+  </body>
+</html>
+```
+
+### Implementing Navigation Links
+
+Fill the header. The links point to the `id` of each section:
+
+```html
+<header>
+  <h1>Adam Benali</h1>
+  <p>Web development student</p>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+```
+
+### Adding Images and Lists
+
+Fill the About, Skills and Projects sections:
+
+```html
+<section id="about">
+  <h2>About me</h2>
+  <img src="images/profile.jpg" alt="Photo of Adam smiling" width="200" height="200">
+  <p>
+    Hi! I'm <strong>Adam</strong>. I'm learning web development
+    and I love building things for the web.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>My skills</h2>
+  <ul>
+    <li>HTML</li>
+    <li>CSS (learning)</li>
+    <li>JavaScript (coming soon)</li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>My projects</h2>
+  <article>
+    <h3>Recipe page</h3>
+    <p>A page with my favorite pancake recipe.</p>
+    <a href="projects/recipe.html">See the project</a>
+  </article>
+  <article>
+    <h3>Sunny Café</h3>
+    <p>A website for a small coffee shop.</p>
+    <a href="https://github.com" target="_blank">See the code on GitHub</a>
+  </article>
+</section>
+```
+
+### Creating a Contact Form
+
+```html
+<section id="contact">
+  <h2>Contact me</h2>
+  <form action="#" method="post">
+    <label for="name">Name</label><br>
+    <input type="text" id="name" name="name" placeholder="Your name" required><br><br>
+
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+
+    <label for="subject">Subject</label><br>
+    <select id="subject" name="subject">
+      <option value="job">Job offer</option>
+      <option value="project">Project idea</option>
+      <option value="other">Other</option>
+    </select><br><br>
+
+    <label for="message">Message</label><br>
+    <textarea id="message" name="message" rows="5" required></textarea><br><br>
+
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2026 Adam Benali</p>
+</footer>
+```
+
+Here is the whole portfolio. Preview it, then **make it yours**: change the name, the text, the skills and the projects.
+
+<Playground height={520} code={`
+<header>
+  <h1>Adam Benali</h1>
+  <p>Web development student</p>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="about">
+    <h2>About me</h2>
+    <img src="https://picsum.photos/id/64/200/200" alt="Photo of Adam smiling" width="200" height="200">
+    <p>Hi! I'm <strong>Adam</strong>. I'm learning web development and I love building things for the web.</p>
+  </section>
+
+  <section id="skills">
+    <h2>My skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS (learning)</li>
+      <li>JavaScript (coming soon)</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>My projects</h2>
+    <article>
+      <h3>Recipe page</h3>
+      <p>A page with my favorite pancake recipe.</p>
+    </article>
+    <article>
+      <h3>Sunny Café</h3>
+      <p>A website for a small coffee shop.</p>
+    </article>
+  </section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <form>
+      <label for="name">Name</label><br>
+      <input type="text" id="name" name="name" placeholder="Your name" required><br><br>
+      <label for="email">Email</label><br>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+      <label for="message">Message</label><br>
+      <textarea id="message" name="message" rows="4" required></textarea><br><br>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Adam Benali</p>
+</footer>
+`} />
+
+<Callout type="note">
+It looks plain, and that's normal! This is **HTML only**. In the CSS module, we will make this portfolio beautiful.
+</Callout>
+
+### Testing and Validating the Website
+
+Before you say "it's finished", check everything:
+
+- [ ] Open the page in the browser. Does everything appear?
+- [ ] Click **every link** in the menu. Does it go to the right section?
+- [ ] Do all **images** load? Does each one have a useful `alt`?
+- [ ] Try to send the form **empty**. Do the `required` fields stop it?
+- [ ] Try an **invalid email** (without `@`). Is it refused?
+- [ ] Click each **label**. Does it focus its field?
+- [ ] Is the code **indented** correctly?
+- [ ] Paste the code into the [W3C Validator](https://validator.w3.org/#validate_by_input). Are there **0 errors**?
+- [ ] Open DevTools (`F12`) → **Elements** and look at your structure.
+
+<Callout type="tip" title="Challenge">
+Add a new section `<section id="hobbies">` with an ordered list of your 3 favorite hobbies, and add a link to it in the navigation menu.
+</Callout>
