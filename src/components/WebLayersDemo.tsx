@@ -9,8 +9,6 @@ const HTML = `
 <header>
   <h1>☕ Sunny Café</h1>
   <nav>
-    <a href="#menu">Menu</a>
-    <a href="#contact">Contact</a>
     <button id="theme-btn">🌙 Dark mode</button>
   </nav>
 </header>
@@ -38,7 +36,7 @@ const HTML = `
     <form id="contact-form">
       <label for="name">Your name</label>
       <input id="name" placeholder="Sara">
-      <button type="submit">Send</button>
+      <button type="submit" id="send-btn">Send</button>
     </form>
     <p id="thanks"></p>
   </section>
@@ -64,7 +62,6 @@ header {
 }
 header h1 { margin: 0; font-size: 24px; }
 nav { display: flex; gap: 16px; align-items: center; }
-nav a { color: #ffd9a8; text-decoration: none; font-weight: 600; }
 button {
   border: 0; border-radius: 999px; padding: 8px 16px;
   background: #e8873a; color: white; font-weight: 600; cursor: pointer;
@@ -125,7 +122,8 @@ document.querySelectorAll(".add").forEach((btn) => {
 });
 
 // 5. Contact form: check the input and say thank you
-document.getElementById("contact-form").addEventListener("submit", (event) => {
+// We listen to "click" because this preview frame does not allow form submission
+document.getElementById("send-btn").addEventListener("click", (event) => {
   event.preventDefault();
   const name = document.getElementById("name").value.trim();
   document.getElementById("thanks").textContent = name
@@ -145,7 +143,7 @@ function buildPage({ html, css, js }: Layers) {
 
 const captions: Record<string, string> = {
   none: "An empty page. The browser has nothing to show yet.",
-  html: "HTML only: all the content is here (titles, text, links, a list, a form), but it looks plain and the buttons do nothing.",
+  html: "HTML only: all the content is here (titles, text, buttons, a list, a form), but it looks plain and the buttons do nothing.",
   "html+css": "HTML + CSS: the same content, now with colors, fonts, spacing and layout. The buttons still do nothing.",
   "html+js": "HTML + JavaScript: the buttons work now (try them!), but the page is still not styled.",
   "html+css+js": "HTML + CSS + JavaScript: a complete website. Try the buttons: dark mode, Add to order, the contact form…",

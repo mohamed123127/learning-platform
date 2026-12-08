@@ -7,6 +7,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   const [activeId, setActiveId] = useState<string>();
 
   // Highlight the last heading that has scrolled past the top of the screen.
+  // The 120px line must stay below where a clicked heading lands
+  // (`scroll-padding-top` in globals.css, 80px).
   useEffect(() => {
     const ids = items.flatMap((i) => [i.id, ...i.children.map((c) => c.id)]);
     const headings = ids
@@ -19,12 +21,24 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         if (h.getBoundingClientRect().top < 120) current = h.id;
         else break;
       }
+      // At the bottom of the page the last headings can't scroll up to the top,
+      // so keep the clicked one selected (or the last one).
+      const page = document.documentElement;
+      if (window.innerHeight + window.scrollY >= page.scrollHeight - 2) {
+        const clicked = headings.find((h) => h.id === decodeURIComponent(location.hash.slice(1)));
+        current =
+          clicked && clicked.getBoundingClientRect().top >= 0 ? clicked.id : headings[headings.length - 1]?.id;
+      }
       setActiveId(current);
     }
 
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("hashchange", update);
+    };
   }, [items]);
 
   if (items.length === 0) return null;

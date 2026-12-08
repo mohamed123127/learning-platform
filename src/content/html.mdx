@@ -165,7 +165,7 @@ You may see void elements written as `<br />` with a slash. Both `<br>` and `<br
 **Nesting** means putting elements **inside** other elements. The inner element is the **child**, the outer one is the **parent**.
 
 <Playground height={160} code={`
-<p>I love <strong>pizza</strong> and <em>pasta</em>.</p>
+<p>I love <strong>pizza</strong> and pasta.</p>
 
 <ul>
   <li>Item <strong>one</strong></li>
@@ -374,19 +374,17 @@ The `<hr>` element draws a **horizontal line**. It means a **change of topic** b
 <p>Years later, in the big city...</p>
 `} />
 
-### Text Emphasis: `<strong>`, `<em>`
+### Important Text: `<strong>`
 
-- `<strong>` marks text as **important**. Browsers show it in **bold**.
-- `<em>` marks text with **emphasis** (stress, like when you say a word louder). Browsers show it in *italic*.
+`<strong>` marks text as **important**. Browsers show it in **bold**.
 
 <Playground height={170} code={`
 <p><strong>Warning:</strong> the oven is hot!</p>
-<p>I <em>really</em> want to learn HTML.</p>
-<p>You can <strong>combine <em>both</em></strong>.</p>
+<p>Please <strong>save your file</strong> before you close it.</p>
 `} />
 
 <Callout type="note">
-You might also see `<b>` (bold) and `<i>` (italic). They only change the look. `<strong>` and `<em>` also carry **meaning**, so screen readers can stress these words. Prefer `<strong>` and `<em>`.
+You might also see `<b>` (bold). It only changes the look. `<strong>` also carries **meaning**, so screen readers know these words are important. Prefer `<strong>`.
 </Callout>
 
 ## 2.5. HTML Containers and Layout Elements
@@ -420,7 +418,7 @@ Every element is either **block-level** or **inline**:
 | --- | --- |
 | Starts on a **new line** | Stays **on the same line** |
 | Takes the **full width** available | Takes **only the width** of its content |
-| `<div>`, `<p>`, `<h1>`–`<h6>`, `<ul>`, `<li>`, `<form>`, `<hr>` | `<span>`, `<a>`, `<strong>`, `<em>`, `<img>`, `<button>`, `<input>` |
+| `<div>`, `<p>`, `<h1>`–`<h6>`, `<ul>`, `<li>`, `<form>`, `<hr>` | `<span>`, `<a>`, `<strong>`, `<img>`, `<button>`, `<input>` |
 
 The colored borders below show how much space each element takes:
 
@@ -717,32 +715,120 @@ my-website/
 <img src="../images/logo.png" alt="Logo">
 ```
 
-### Introduction to Audio and Video Elements
+## Task 1: About Me Page
 
-`<audio>` plays sound, and `<video>` plays a video. The `controls` attribute shows the play / pause / volume buttons.
+### Your task
 
-<Playground height={320} code={`
-<h3>Video</h3>
-<video
-  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-  controls
-  width="320"
-></video>
+Build a page that presents **you**, using only what you learned from 2.1 to 2.8. Your page must have:
 
-<h3>Audio</h3>
-<audio
-  src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
-  controls
-></audio>
+- The full document structure: `<!DOCTYPE html>`, `<html>`, `<head>`, `<body>`
+- Meta tags and a `<title>`
+- A navigation menu (`<nav>`) with links to the parts of your page
+- Headings and paragraphs about you
+- At least one photo with a useful `alt`
+- An unordered list (your hobbies) and an ordered list (your goals)
+- A link to a website you like
+
+Build it **yourself**, in a file called `about-me.html`. Below you can see what the result can look like.
+
+### Example
+
+Here is the result of an example page. The code is **locked**: when you finish your task, your teacher gives you the unlock code so you can compare your code with the example.
+
+<Playground height={560} lockCode="TASK1-2026" code={`
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A page about Adam, a web development student.">
+    <title>About Me | Adam</title>
+  </head>
+  <body>
+    <!-- Navigation menu: links to the parts of this page -->
+    <nav>
+      <ul>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <h1 title="That's me!">Hello, I am Adam</h1>
+
+    <!-- About me -->
+    <div id="about">
+      <h2>About me</h2>
+      <p>
+        I am a <strong>web development student</strong>.
+      </p>
+      <p>
+        City: Algiers<br>
+        Country: Algeria
+      </p>
+    </div>
+
+    <hr>
+
+    <!-- Hobbies: the order does not matter -->
+    <div id="hobbies">
+      <h2>My hobbies</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg/500px-Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg" alt="A football on the grass" width="300" height="200">
+      <ul>
+        <li>Football</li>
+        <li>Video games
+          <ul>
+            <li>Puzzle games</li>
+            <li>Racing games</li>
+          </ul>
+        </li>
+        <li>Drawing</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <!-- Goals: the order matters -->
+    <div id="goals">
+      <h2>My goals</h2>
+      <ol>
+        <li>Learn HTML</li>
+        <li>Learn CSS</li>
+        <li>Learn JavaScript</li>
+      </ol>
+
+      <h3>This year</h3>
+      <p>Build my first website.</p>
+
+      <h4>This month</h4>
+      <p>Finish the HTML module.</p>
+
+      <h5>This week</h5>
+      <p>Complete Task 1.</p>
+
+      <h6>Today</h6>
+      <p>Write my About Me page.</p>
+    </div>
+
+    <hr>
+
+    <!-- Contact and links -->
+    <div id="contact">
+      <h2>Contact me</h2>
+      <p><a href="mailto:adam@example.com">Send me an email</a></p>
+      <p>
+        A website I like:
+        <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>
+      </p>
+    </div>
+  </body>
+</html>
 `} />
 
-Useful attributes:
-
-- `controls`: show the player buttons
-- `autoplay`: start playing automatically (browsers only allow it if `muted` is also set)
-- `muted`: start without sound
-- `loop`: play again when it ends
-- `poster="image.jpg"` (video only): image shown before the video starts
+<Callout type="tip" title="Check your work">
+Do all the menu links jump to the right part? Does your photo have an `alt`? Is every tag closed and your code indented?
+</Callout>
 
 ## 2.9. Semantic HTML
 

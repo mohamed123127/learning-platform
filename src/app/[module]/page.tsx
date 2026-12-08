@@ -40,7 +40,7 @@ export default async function ModulePage({ params }: PageProps<"/[module]">) {
         <h1 className="mb-3 text-4xl font-bold tracking-tight">{mod.title}</h1>
         <p className="mb-10 text-lg text-zinc-600 dark:text-zinc-400">{mod.description}</p>
 
-        <article className="prose prose-zinc max-w-none dark:prose-invert prose-headings:scroll-mt-20 prose-h2:mt-16 prose-h2:border-t prose-h2:border-zinc-200 prose-h2:pt-10 prose-h3:mt-10 prose-code:before:content-none prose-code:after:content-none prose-a:text-fuchsia-700 dark:prose-a:text-fuchsia-300 dark:prose-h2:border-zinc-800">
+        <article className="prose prose-zinc max-w-none dark:prose-invert prose-h2:mt-16 prose-h2:border-t prose-h2:border-zinc-200 prose-h2:pt-10 prose-h3:mt-10 prose-code:before:content-none prose-code:after:content-none prose-a:text-fuchsia-700 dark:prose-a:text-fuchsia-300 dark:prose-h2:border-zinc-800">
           {content}
         </article>
 
