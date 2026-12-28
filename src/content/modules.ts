@@ -28,7 +28,7 @@ export const modules: Module[] = [
     number: 3,
     title: "CSS",
     description: "Style web pages: colors, fonts, spacing and layout.",
-    available: false,
+    available: true,
   },
   {
     slug: "javascript",

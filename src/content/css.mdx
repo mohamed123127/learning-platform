@@ -1,0 +1,1447 @@
+## 3.1. Introduction to CSS
+
+### What is CSS?
+
+**CSS** (Cascading Style Sheets) is the language used to **style** web pages: colors, fonts, spacing and layout.
+
+- **Cascading** means that when several rules apply to the same element, the browser follows rules of priority to choose one.
+- **Style Sheets** means we write the styles in one place and apply them to many elements.
+
+HTML says **what** things are. CSS says **how they look**. Here is the same HTML, without and with CSS:
+
+<Playground height={200} code={`
+<h1>Hello, I am Adam</h1>
+<p>I am learning CSS.</p>
+
+<style>
+  h1 { color: hotpink; font-size: 40px; }
+  p  { color: gray; font-style: italic; }
+</style>
+`} />
+
+### Why do we use CSS?
+
+- **Style** every part of the page: colors, fonts, backgrounds
+- **Lay out** the page: columns, menus, cards
+- **Reuse** the same style on many pages by changing one file
+- **Adapt** the page to phones, tablets and computers
+- **Animate** things without JavaScript
+
+### How CSS and HTML work together
+
+The browser reads the HTML, builds the page, then applies the CSS rules to the elements. A CSS rule says: "**find** these elements, and **change** these properties."
+
+<Playground height={170} code={`
+<p>A normal paragraph.</p>
+<p class="special">A special paragraph.</p>
+
+<style>
+  .special { background: gold; padding: 10px; }
+</style>
+`} />
+
+### How browsers apply CSS: the cascade
+
+![The three steps the browser uses to choose between conflicting rules: importance, specificity, order](/images/css/cascade.svg)
+
+Sometimes two rules fight for the same property. The browser decides with three things, in this order:
+
+1. **Importance**: a rule with `!important` wins (avoid it).
+2. **Specificity**: a more precise selector wins (an `id` beats a `class`, a `class` beats a tag).
+3. **Order**: if everything is equal, the **last** rule wins.
+
+<Playground height={170} code={`
+<p class="note">Which color am I?</p>
+
+<style>
+  p { color: red; }
+  .note { color: green; }   /* a class is more specific than a tag */
+</style>
+`} />
+
+<Callout type="tip">
+Change `.note` to `p` in the example above. Now both rules are equal, so the **last** one wins.
+</Callout>
+
+## 3.2. CSS Syntax and Selectors
+
+### Anatomy of a CSS rule
+
+![A CSS rule: the selector, then declarations made of a property and a value](/images/css/rule-anatomy.svg)
+
+```css
+selector {
+  property: value;
+  property: value;
+}
+```
+
+- The **selector** chooses which elements to style.
+- Each **declaration** is a `property: value;` pair. Do not forget the `;`.
+- Everything is inside `{ }` (curly braces).
+
+<Playground height={180} code={`
+<h2>My title</h2>
+
+<style>
+  h2 {
+    color: darkblue;
+    text-align: center;
+    border-bottom: 3px solid darkblue;
+  }
+</style>
+`} />
+
+### Element, class and ID selectors
+
+![Element, class and ID selectors from general to precise](/images/css/selectors.svg)
+
+| Selector | Example | Chooses |
+| --- | --- | --- |
+| Element | `p` | all `<p>` elements |
+| Class | `.card` | all elements with `class="card"` |
+| ID | `#logo` | the element with `id="logo"` (only one) |
+| Universal | `*` | every element |
+
+<Playground height={250} code={`
+<h1 id="logo">My Site</h1>
+<p class="card">Card one</p>
+<p class="card">Card two</p>
+<p>A normal paragraph</p>
+
+<style>
+  #logo  { color: crimson; }
+  .card  { background: lightyellow; border: 1px solid orange; padding: 8px; }
+  p      { font-family: sans-serif; }
+</style>
+`} />
+
+<Callout type="note">
+Use **classes** for most styling. They can be reused. An `id` must be unique, so use it rarely.
+</Callout>
+
+### Grouping and descendant selectors
+
+<Playground height={260} code={`
+<h1>Title</h1>
+<h2>Subtitle</h2>
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+</nav>
+<p>See <a href="#">this link</a> in a paragraph.</p>
+
+<style>
+  /* Grouping: same style for several selectors */
+  h1, h2 { color: purple; }
+
+  /* Descendant: only links INSIDE a nav */
+  nav a { margin-right: 12px; font-weight: bold; }
+
+  /* Child: only direct children */
+  nav > a { text-decoration: none; }
+</style>
+`} />
+
+### Attribute selectors
+
+<Playground height={200} code={`
+<input type="text" placeholder="Text">
+<input type="email" placeholder="Email">
+<a href="https://example.com">External link</a>
+
+<style>
+  input[type="email"] { border: 2px solid green; }
+  a[href^="https"] { color: crimson; }  /* href starts with https */
+</style>
+`} />
+
+### Pseudo-classes and pseudo-elements
+
+A **pseudo-class** (one `:`) selects an element in a certain **state** or **position**. A **pseudo-element** (two `::`) styles a **part** of an element.
+
+<Playground height={280} code={`
+<a href="#" class="btn">Hover me</a>
+<ul>
+  <li>First</li>
+  <li>Second</li>
+  <li>Third</li>
+</ul>
+<p class="price">49</p>
+
+<style>
+  .btn { background: royalblue; color: white; padding: 8px 16px; text-decoration: none; }
+  .btn:hover { background: navy; }
+
+  li:first-child { font-weight: bold; }
+  li:nth-child(even) { color: gray; }
+
+  .price::before { content: "$"; }
+  .price::after  { content: " USD"; }
+</style>
+`} />
+
+### Comments
+
+```css
+/* This is a CSS comment. The browser ignores it. */
+```
+
+<Callout type="warning">
+CSS comments use `/* */`. The HTML comment `<!-- -->` does **not** work inside CSS.
+</Callout>
+
+## 3.3. Ways to Add CSS
+
+There are three ways to add CSS to a page.
+
+### 1. Inline style
+
+Write the CSS in the `style` attribute of one element:
+
+<Playground height={130} code={`
+<p style="color: tomato; font-size: 24px;">Styled with an inline style.</p>
+`} />
+
+### 2. Internal style sheet
+
+Write the CSS inside a `<style>` tag in the `<head>`:
+
+```html
+<head>
+  <style>
+    p { color: tomato; }
+  </style>
+</head>
+```
+
+### 3. External style sheet (the best way)
+
+Write the CSS in a separate file, `style.css`, and link it in the `<head>`:
+
+```html
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+```
+
+```css
+/* style.css */
+p { color: tomato; }
+```
+
+### Which one should I use?
+
+![Inline, internal and external CSS compared](/images/css/three-ways.svg)
+
+| Way | Use it when | Reusable? |
+| --- | --- | --- |
+| Inline | a quick test, or an email | No |
+| Internal | one single page | Only in that page |
+| **External** | **almost always** | **Yes, many pages share one file** |
+
+<Callout type="tip">
+In this module the examples use `<style>` so you can see everything in one box. In **your own pages**, use an external `style.css` file.
+</Callout>
+
+### Priority order
+
+When the three ways fight, the closest to the element wins: **inline** beats **internal / external**. Between internal and external, the **last one loaded** wins.
+
+## 3.4. Colors, Units and Backgrounds
+
+### Colors
+
+![The same color written as a name, HEX, RGB and HSL](/images/css/colors.svg)
+
+There are four common ways to write a color:
+
+<Playground height={260} code={`
+<p class="a">Color name</p>
+<p class="b">HEX</p>
+<p class="c">RGB</p>
+<p class="d">HSL</p>
+
+<style>
+  .a { color: tomato; }
+  .b { color: #2e8b57; }            /* red green blue in hexadecimal */
+  .c { color: rgb(65, 105, 225); }  /* 0 to 255 */
+  .d { color: hsl(280, 70%, 45%); } /* hue, saturation, lightness */
+</style>
+`} />
+
+### Units
+
+![CSS units: px, %, rem, em, vw and vh](/images/css/units.svg)
+
+| Unit | Meaning | Use for |
+| --- | --- | --- |
+| `px` | fixed pixels | borders, small details |
+| `%` | percent of the parent | widths |
+| `em` | relative to the parent font size | spacing near text |
+| `rem` | relative to the page font size | **font sizes** |
+| `vw` / `vh` | percent of the screen width / height | big hero sections |
+
+<Playground height={220} code={`
+<div class="box">I am 50% wide, with a 2rem font.</div>
+
+<style>
+  .box {
+    width: 50%;
+    font-size: 2rem;
+    background: lightblue;
+    padding: 1rem;
+  }
+</style>
+`} />
+
+### Backgrounds
+
+<Playground height={260} code={`
+<div class="photo">Text over an image</div>
+
+<style>
+  .photo {
+    height: 200px;
+    color: white;
+    font-size: 28px;
+    padding: 20px;
+    background-color: black;
+    background-image: url("https://picsum.photos/id/1015/600/300");
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+`} />
+
+### Gradients and opacity
+
+<Playground height={220} code={`
+<div class="grad">Gradient</div>
+<div class="faded">Half transparent</div>
+
+<style>
+  .grad  { background: linear-gradient(to right, hotpink, orange); padding: 20px; color: white; }
+  .faded { background: royalblue; color: white; padding: 20px; opacity: 0.5; margin-top: 10px; }
+</style>
+`} />
+
+<Callout type="tip">
+Pick colors from a palette (for example from [coolors.co](https://coolors.co)). Use only 3 to 5 colors in a whole site so it looks clean.
+</Callout>
+
+## 3.5. Text and Fonts
+
+### Font properties
+
+![Text properties: font size, font family, line height and alignment](/images/css/text.svg)
+
+<Playground height={300} code={`
+<p class="demo">The quick brown fox jumps over the lazy dog.</p>
+
+<style>
+  .demo {
+    font-family: Georgia, serif;   /* a list: the browser takes the first one it has */
+    font-size: 1.5rem;
+    font-weight: bold;             /* normal, bold, or 100 to 900 */
+    font-style: italic;
+    color: #333;
+  }
+</style>
+`} />
+
+Always finish a `font-family` list with a **generic family**: `serif`, `sans-serif` or `monospace`.
+
+### Text properties
+
+<Playground height={340} code={`
+<p class="a">Centered text with spacing between the lines.</p>
+<p class="b">Underlined link style</p>
+<p class="c">uppercase and spaced</p>
+
+<style>
+  .a { text-align: center; line-height: 1.8; }
+  .b { text-decoration: underline wavy crimson; }
+  .c { text-transform: uppercase; letter-spacing: 4px; word-spacing: 8px; }
+</style>
+`} />
+
+### Web fonts
+
+You can use a font from [Google Fonts](https://fonts.google.com). Copy the `<link>` they give you, then use the font name in `font-family`:
+
+<Playground height={200} code={`
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<h1 style="font-family: 'Pacifico', cursive;">Hello, Adam</h1>
+`} />
+
+<Callout type="note">
+A good rule: **2 fonts maximum** (one for titles, one for text), and a `line-height` of about `1.5` for easy reading.
+</Callout>
+
+## 3.6. The Box Model
+
+Every HTML element is a **box**. The box has four layers, from inside to outside:
+
+1. **Content**: the text or image
+2. **Padding**: space **inside**, around the content
+3. **Border**: the line around the padding
+4. **Margin**: space **outside**, between this box and the others
+
+![The box model: content, padding, border and margin](/images/css/box-model.svg)
+
+<Playground height={300} code={`
+<div class="box">Content</div>
+
+<style>
+  .box {
+    background: lightyellow;
+    width: 200px;
+    padding: 20px;
+    border: 5px solid orange;
+    margin: 30px;
+  }
+</style>
+`} />
+
+### Shorthand: one value, two, or four
+
+```css
+padding: 10px;                /* all four sides */
+padding: 10px 20px;           /* top+bottom, left+right */
+padding: 10px 20px 5px 0;     /* top, right, bottom, left (clockwise) */
+```
+
+You can also set one side: `margin-top`, `padding-left`, `border-bottom`…
+
+### box-sizing: border-box
+
+![content-box makes the box bigger than its width, border-box keeps the total width](/images/css/box-sizing.svg)
+
+By default, `width` is only the **content**. Padding and border are **added** on top, so the box is bigger than you wrote. Fix this at the top of every stylesheet:
+
+<Playground height={250} code={`
+<div class="a">content-box (default)</div>
+<div class="b">border-box</div>
+
+<style>
+  div { width: 200px; padding: 20px; border: 5px solid black; margin-bottom: 10px; }
+  .a { background: lightcoral; }
+  .b { background: lightgreen; box-sizing: border-box; }  /* 200px in total */
+</style>
+`} />
+
+```css
+* { box-sizing: border-box; }
+```
+
+### Centering a box, and border radius
+
+<Playground height={260} code={`
+<div class="card">A centered card with round corners and a shadow.</div>
+
+<style>
+  .card {
+    width: 300px;
+    margin: 20px auto;        /* auto on the sides = centered */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+</style>
+`} />
+
+### Width, height and overflow
+
+When the content is bigger than the box, use `overflow`:
+
+<Playground height={220} code={`
+<div class="small">This is a long text that does not fit in a small box, so we ask the box to scroll.</div>
+
+<style>
+  .small { width: 200px; height: 60px; border: 2px solid gray; overflow: auto; }
+</style>
+`} />
+
+<Callout type="warning">
+**Margin collapsing**: when two vertical margins touch, they do not add up. The **bigger** one wins. A 30px margin above a 20px margin gives 30px, not 50px.
+</Callout>
+
+## 3.7. Display and Positioning
+
+### The display property
+
+![Display values block, inline, inline-block and none](/images/css/display.svg)
+
+Every element is either **block** (takes the full line) or **inline** (only the space it needs). `display` changes this.
+
+| Value | Behavior |
+| --- | --- |
+| `block` | starts on a new line, takes the full width; `width` and `height` work |
+| `inline` | stays in the text line; `width` and `height` do **not** work |
+| `inline-block` | stays in the line, **and** `width` and `height` work |
+| `none` | the element disappears completely |
+
+<Playground height={260} code={`
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JS</span>
+<p class="hidden">You cannot see me.</p>
+
+<style>
+  .tag {
+    display: inline-block;
+    width: 70px;
+    padding: 6px;
+    background: plum;
+    text-align: center;
+  }
+  .hidden { display: none; }
+</style>
+`} />
+
+### The position property
+
+![Position values relative, absolute, fixed and sticky](/images/css/position.svg)
+
+`position` moves an element out of its normal place.
+
+| Value | Behavior |
+| --- | --- |
+| `static` | the default: normal flow |
+| `relative` | moves from its **own** normal place (with `top`, `left`…) |
+| `absolute` | moves relative to the nearest **positioned** parent |
+| `fixed` | stays at the same place on the **screen** when you scroll |
+| `sticky` | normal, then sticks when you scroll to it |
+
+<Playground height={260} code={`
+<div class="parent">
+  I am the parent (position: relative)
+  <span class="badge">NEW</span>
+</div>
+
+<style>
+  .parent { position: relative; height: 140px; background: #eee; padding: 10px; }
+  .badge  { position: absolute; top: 10px; right: 10px; background: crimson; color: white; padding: 4px 10px; border-radius: 12px; }
+</style>
+`} />
+
+<Callout type="tip">
+The usual trick: put `position: relative` on the **parent**, and `position: absolute` on the **child** you want to place in a corner.
+</Callout>
+
+### A fixed or sticky menu
+
+<Playground height={260} code={`
+<nav class="menu">Sticky menu</nav>
+<p>Scroll inside this box.</p>
+<p>The menu stays at the top.</p>
+<p>Line</p><p>Line</p><p>Line</p><p>Line</p><p>Line</p><p>Line</p><p>Line</p><p>Line</p>
+
+<style>
+  .menu { position: sticky; top: 0; background: navy; color: white; padding: 12px; }
+</style>
+`} />
+
+### z-index
+
+When elements overlap, `z-index` decides who is **on top**. A bigger number is in front. It only works on positioned elements.
+
+<Playground height={230} code={`
+<div class="a">A (z-index: 1)</div>
+<div class="b">B (z-index: 2)</div>
+
+<style>
+  .a, .b { position: absolute; width: 120px; height: 90px; padding: 8px; color: white; }
+  .a { background: royalblue; top: 20px; left: 20px; z-index: 1; }
+  .b { background: crimson; top: 50px; left: 70px; z-index: 2; }
+</style>
+`} />
+
+## Task 1: Style Your About Me Page
+
+### Your task
+
+Take the `about-me.html` page you built in HTML **Task 1**. Create a file `style.css`, link it in your `<head>`, and style your page. Your page must have:
+
+- An **external** style sheet linked with `<link rel="stylesheet">`
+- `box-sizing: border-box` for every element
+- A **background color** and a text **color**
+- A Google **font** (or a nice `font-family` list) and a good `line-height`
+- A **navigation menu** where the links are in a row (use `display: inline-block`), without bullets, with a `:hover` style
+- The image with a `border-radius` and a `box-shadow`
+- Each section (`#about`, `#hobbies`…) inside a **box** with padding, a border and a margin
+- The content centered in the page with a maximum width
+
+Build it **yourself**, in a file called `style.css`. Below you can see what the result can look like.
+
+### Example
+
+Here is the result of an example page. The code is **locked**: when you finish your task, your teacher gives you the unlock code so you can compare your code with the example.
+
+<Playground height={560} lockCode="TASK1-CSS-2026" code={`
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Adam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.6;
+        color: #2d2d2d;
+        background: #f4f0ff;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      nav ul { list-style: none; margin: 0 0 20px; padding: 0; background: #5b21b6; border-radius: 12px; }
+      nav li { display: inline-block; }
+      nav a { display: block; padding: 12px 18px; color: white; text-decoration: none; }
+      nav a:hover { background: #7c3aed; border-radius: 12px; }
+
+      h1 { color: #5b21b6; text-align: center; }
+      h2 { color: #7c3aed; border-bottom: 2px solid #ddd6fe; padding-bottom: 6px; }
+
+      #about, #hobbies, #goals, #contact {
+        background: white;
+        border: 1px solid #ddd6fe;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      img { border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+      a { color: #7c3aed; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <h1>Hello, I am Adam</h1>
+
+    <div id="about">
+      <h2>About me</h2>
+      <p>I am a <strong>web development student</strong>.</p>
+      <p>City: Algiers<br>Country: Algeria</p>
+    </div>
+
+    <div id="hobbies">
+      <h2>My hobbies</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg/500px-Adidas_soccer_ball_on_a_grass_pitch_%28Unsplash%29.jpg" alt="A football on the grass" width="300" height="200">
+      <ul>
+        <li>Football</li>
+        <li>Video games</li>
+        <li>Drawing</li>
+      </ul>
+    </div>
+
+    <div id="goals">
+      <h2>My goals</h2>
+      <ol>
+        <li>Learn HTML</li>
+        <li>Learn CSS</li>
+        <li>Learn JavaScript</li>
+      </ol>
+    </div>
+
+    <div id="contact">
+      <h2>Contact me</h2>
+      <p>A website I like: <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a></p>
+    </div>
+  </body>
+</html>
+`} />
+
+<Callout type="tip" title="Check your work">
+Is your CSS in an external file? Do the menu links change color on hover? Does your content stay centered when you make the window bigger?
+</Callout>
+
+## 3.8. Flexbox
+
+**Flexbox** lays out items in **one direction** (a row or a column) and makes alignment easy. To use it, set `display: flex` on the **parent** (the *flex container*). Its children become *flex items*.
+
+![Flexbox main axis and cross axis](/images/css/flex-axes.svg)
+
+<Playground height={200} code={`
+<div class="row">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+</div>
+
+<style>
+  .row { display: flex; gap: 10px; }
+  .row div { background: royalblue; color: white; padding: 20px; }
+</style>
+`} />
+
+### Direction and wrapping
+
+- `flex-direction`: `row` (default), `column`, `row-reverse`, `column-reverse`
+- `flex-wrap`: `nowrap` (default) or `wrap` (items go to the next line when there is no room)
+
+<Playground height={260} code={`
+<div class="col">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+</div>
+
+<style>
+  .col { display: flex; flex-direction: column; gap: 8px; width: 150px; }
+  .col div { background: seagreen; color: white; padding: 12px; }
+</style>
+`} />
+
+### Alignment
+
+![How justify-content places the flex items along the main axis](/images/css/justify-content.svg)
+
+- `justify-content`: aligns along the **main** axis (the direction): `flex-start`, `center`, `flex-end`, `space-between`, `space-around`
+- `align-items`: aligns along the **cross** axis: `stretch`, `center`, `flex-start`, `flex-end`
+
+<Playground height={260} code={`
+<div class="bar">
+  <strong>My Site</strong>
+  <span>Home</span>
+  <span>About</span>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    padding: 0 20px;
+    background: #222;
+    color: white;
+  }
+</style>
+`} />
+
+### Sizing the items
+
+- `flex: 1` makes an item **grow** to take the free space
+- `flex-basis` is the starting size
+- `flex-shrink` lets an item get smaller when there is no room
+
+<Playground height={200} code={`
+<div class="layout">
+  <aside>Sidebar (fixed)</aside>
+  <main>Main content (takes the rest)</main>
+</div>
+
+<style>
+  .layout { display: flex; gap: 10px; }
+  aside { width: 140px; background: gold; padding: 12px; }
+  main  { flex: 1; background: lightblue; padding: 12px; }
+</style>
+`} />
+
+### Example: a row of cards
+
+<Playground height={300} code={`
+<div class="cards">
+  <article>
+    <h3>HTML</h3>
+    <p>Structure</p>
+  </article>
+  <article>
+    <h3>CSS</h3>
+    <p>Style</p>
+  </article>
+  <article>
+    <h3>JS</h3>
+    <p>Behavior</p>
+  </article>
+</div>
+
+<style>
+  .cards { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cards article { flex: 1 1 140px; border: 1px solid #ccc; border-radius: 12px; padding: 16px; text-align: center; }
+</style>
+`} />
+
+<Callout type="tip">
+Centering something both ways is now easy: `display: flex; justify-content: center; align-items: center;` on the parent.
+</Callout>
+
+## 3.9. CSS Grid
+
+**Grid** lays out items in **rows and columns at the same time**. Set `display: grid` on the parent, then describe the columns.
+
+![CSS Grid lines and a layout with header, sidebar and main](/images/css/grid.svg)
+
+<Playground height={240} code={`
+<div class="grid">
+  <div>1</div><div>2</div><div>3</div>
+  <div>4</div><div>5</div><div>6</div>
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* three equal columns */
+    gap: 10px;
+  }
+  .grid div { background: tomato; color: white; padding: 20px; text-align: center; }
+</style>
+`} />
+
+### The fr unit and repeat()
+
+`1fr` means "one share of the free space". `repeat(3, 1fr)` is a shortcut for `1fr 1fr 1fr`. Columns can have different sizes:
+
+```css
+grid-template-columns: 200px 1fr;          /* fixed sidebar + the rest */
+grid-template-columns: repeat(3, 1fr);     /* three equal columns */
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));  /* as many as fit */
+```
+
+### Spanning several cells
+
+<Playground height={300} code={`
+<div class="page">
+  <header>Header</header>
+  <aside>Sidebar</aside>
+  <main>Main</main>
+  <footer>Footer</footer>
+</div>
+
+<style>
+  .page { display: grid; grid-template-columns: 150px 1fr; gap: 8px; }
+  .page > * { background: lightskyblue; padding: 16px; }
+  header, footer { grid-column: 1 / 3; background: steelblue; color: white; }
+</style>
+`} />
+
+`grid-column: 1 / 3` means "from line 1 to line 3", so the item takes both columns.
+
+### Flexbox or Grid?
+
+![Flexbox arranges in one direction, Grid in rows and columns](/images/css/flex-vs-grid.svg)
+
+| Use **Flexbox** when… | Use **Grid** when… |
+| --- | --- |
+| items are in **one line** (a menu, a button row) | you need **rows and columns** (a gallery, a page layout) |
+| the content decides the size | the layout decides the size |
+
+<Callout type="note">
+They work together. A common page: **Grid** for the whole layout, **Flexbox** inside the header for the menu.
+</Callout>
+
+## Task 2: Page Layout
+
+### Your task
+
+Create a new page `layout.html` with its own `style.css`. Build the layout of a small website using **Flexbox** and **Grid**. Your page must have:
+
+- A `<header>` with the site name on the left and a navigation menu on the right (**Flexbox**: `justify-content: space-between`)
+- A `<main>` with **three cards** side by side (**Grid** with `repeat`, and a `gap`)
+- The cards must have a border, a `border-radius` and a hover effect
+- A `<footer>` with centered text
+- The page must fill at least the height of the screen (hint: `min-height: 100vh`)
+
+Build it **yourself**. Below you can see what the result can look like.
+
+### Example
+
+The code is **locked**: when you finish your task, your teacher gives you the unlock code so you can compare your code with the example.
+
+<Playground height={460} lockCode="TASK2-CSS-2026" code={`
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+
+      body {
+        font-family: system-ui, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 32px;
+        background: #0f172a;
+        color: white;
+      }
+      header ul { display: flex; gap: 20px; list-style: none; padding: 0; }
+      header a { color: white; text-decoration: none; }
+      header a:hover { color: #38bdf8; }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 32px;
+        background: #f1f5f9;
+        align-content: start;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 24px;
+        transition: transform 0.2s;
+      }
+      .card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); }
+
+      footer { text-align: center; padding: 16px; background: #0f172a; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>MySite</strong>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <article class="card"><h2>Fast</h2><p>Pages that load quickly.</p></article>
+      <article class="card"><h2>Simple</h2><p>Clean and easy to use.</p></article>
+      <article class="card"><h2>Modern</h2><p>Made with Flexbox and Grid.</p></article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 MySite</p>
+    </footer>
+  </body>
+</html>
+`} />
+
+<Callout type="tip" title="Check your work">
+Is the menu on the right of the header? Are the 3 cards the same width? Does the footer stay at the bottom, even with little content?
+</Callout>
+
+## 3.10. Responsive Design
+
+**Responsive design** means the page looks good on **every screen**: phone, tablet and computer.
+
+### The viewport meta tag
+
+You already know this tag from HTML. Without it, phones show a tiny zoomed-out page. It must be in every `<head>`:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+
+### Media queries
+
+![The same layout with 1, 2 and 3 columns on phone, tablet and computer](/images/css/breakpoints.svg)
+
+A **media query** applies CSS only when a condition is true, for example when the screen is narrower than 600px.
+
+<Playground height={260} code={`
+<div class="box">Make the preview narrower than 500px. I turn red.</div>
+
+<style>
+  .box { background: seagreen; color: white; padding: 24px; }
+
+  @media (max-width: 500px) {
+    .box { background: crimson; }
+  }
+</style>
+`} />
+
+Common **breakpoints** (not a law, adjust them to your design):
+
+| Screen | Width |
+| --- | --- |
+| Phone | up to `600px` |
+| Tablet | `600px` to `1024px` |
+| Computer | more than `1024px` |
+
+### Mobile-first
+
+Write the CSS for the **phone** first (simple, one column). Then add `min-width` queries to improve it on bigger screens.
+
+<Playground height={300} code={`
+<div class="cards">
+  <div>1</div><div>2</div><div>3</div><div>4</div>
+</div>
+
+<style>
+  .cards { display: grid; gap: 10px; grid-template-columns: 1fr; }   /* phone: 1 column */
+  .cards div { background: orchid; color: white; padding: 24px; text-align: center; }
+
+  @media (min-width: 500px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }   /* wider: 2 columns */
+  }
+  @media (min-width: 800px) {
+    .cards { grid-template-columns: repeat(4, 1fr); }   /* wide: 4 columns */
+  }
+</style>
+`} />
+
+### Flexible images
+
+<Playground height={260} code={`
+<img class="fluid" src="https://picsum.photos/id/1018/800/400" alt="A mountain landscape">
+
+<style>
+  .fluid { max-width: 100%; height: auto; display: block; }
+</style>
+`} />
+
+<Callout type="tip">
+`max-width: 100%; height: auto;` on images prevents them from overflowing their container. Test your page with the browser's **device toolbar** (DevTools, `Ctrl+Shift+M`).
+</Callout>
+
+## 3.11. Transitions, Transforms and Animations
+
+### Transitions
+
+A **transition** makes a change **smooth** instead of instant:
+
+<Playground height={170} code={`
+<button class="btn">Hover me</button>
+
+<style>
+  .btn {
+    background: royalblue; color: white; border: none; padding: 12px 24px; border-radius: 8px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn:hover { background: navy; transform: scale(1.1); }
+</style>
+`} />
+
+### Transforms
+
+`transform` moves, turns or resizes an element **without** changing the layout around it.
+
+<Playground height={230} code={`
+<div class="t">scale</div>
+<div class="t r">rotate</div>
+<div class="t m">translate</div>
+
+<style>
+  .t { display: inline-block; background: orange; padding: 20px; margin: 20px; }
+  .t:hover { transform: scale(1.3); }
+  .r:hover { transform: rotate(15deg); }
+  .m:hover { transform: translateY(-10px); }
+</style>
+`} />
+
+### Keyframe animations
+
+![A transition changes smoothly on hover, keyframes describe the steps of an animation](/images/css/animation.svg)
+
+With `@keyframes`, you describe the steps. Then you use `animation` on an element.
+
+<Playground height={200} code={`
+<div class="ball"></div>
+
+<style>
+  .ball {
+    width: 50px; height: 50px; border-radius: 50%; background: tomato;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(100px); }
+  }
+</style>
+`} />
+
+<Callout type="warning">
+Do not overuse animations: they can distract or even bother some people. Keep them short and meaningful.
+</Callout>
+
+## 3.12. CSS Best Practices
+
+### Naming classes
+
+Use **lowercase** names with hyphens, that describe **what it is**, not how it looks:
+
+```css
+/* ❌ Describes the look */
+.red-big-text { }
+
+/* ✅ Describes the role */
+.page-title { }
+.card-title { }
+```
+
+### Organizing a stylesheet
+
+Keep one order in `style.css`:
+
+1. Variables and reset (`*`, `body`)
+2. General elements (`h1`, `a`, `img`)
+3. Layout (`header`, `main`, `footer`)
+4. Components (`.card`, `.btn`, `.menu`)
+5. Media queries at the end
+
+### CSS variables
+
+![One variable defined in :root and used in many rules](/images/css/variables.svg)
+
+A **variable** stores a value you use many times. Change it once, and the whole site changes.
+
+<Playground height={220} code={`
+<button class="btn">Button</button>
+<h2 class="title">A title</h2>
+
+<style>
+  :root {
+    --main-color: #7c3aed;
+    --radius: 10px;
+  }
+  .btn   { background: var(--main-color); color: white; border: none; padding: 10px 20px; border-radius: var(--radius); }
+  .title { color: var(--main-color); }
+</style>
+`} />
+
+### Avoid these problems
+
+- **`!important`**: it makes the CSS hard to change later.
+- **Too specific selectors**: `body div ul li a span` is fragile. Prefer a class.
+- **Repeating the same code**: group selectors or use variables.
+- **Magic numbers**: explain with a comment.
+
+### Accessibility in CSS
+
+- Keep a strong **contrast** between text and background (dark text on a light background, or the opposite).
+- Never remove the **focus outline** (`outline: none`) without giving another visible style.
+- Do not use **color alone** to give an information (add text or an icon).
+- Use `rem` for font sizes so users can enlarge the text.
+
+### Exercise: find the problems
+
+<Playground height={260} code={`
+<style>
+  .big-red-text { color: #ffcccc; background: white; font-size: 10px !important; }
+  button { outline: none; }
+</style>
+<p class="big-red-text">Can you read me?</p>
+<button>Click</button>
+`} />
+
+<Callout type="note" title="Answers">
+1. The class name describes the look, not the role. 2. The text color is too light on white: low contrast. 3. A font of `10px` is too small, and `!important` is not needed. 4. `outline: none` removes the keyboard focus indicator.
+</Callout>
+
+## 3.13. CSS Development Environment
+
+### Editing CSS
+
+Use the same editor as for HTML ([VS Code](https://code.visualstudio.com)). In your project folder, create `style.css` next to your HTML file. Useful tools:
+
+- **Live Server** extension: the page refreshes each time you save.
+- **Emmet**: type `link:css` then `Tab` to write the `<link>` tag.
+- Color previews in the editor next to every color.
+
+### Browser DevTools
+
+![The DevTools Elements tab with the Styles panel](/images/css/devtools.svg)
+
+Open DevTools with `F12`, then the **Elements** tab:
+
+1. Click an element in the page, or the arrow icon, to select it.
+2. On the right, the **Styles** panel shows every rule that applies to it, and which ones are crossed out (overridden).
+3. Click a value to **edit it live**. Try a new color or a new `padding`.
+4. The **box model** diagram shows the content, padding, border and margin.
+
+<Callout type="warning">
+Changes in DevTools are **temporary**. When you reload the page, they disappear. Copy the good ones to your `style.css`.
+</Callout>
+
+### Validating your CSS
+
+Paste your CSS in the [W3C CSS Validator](https://jigsaw.w3.org/css-validator/#validate_by_input) to find mistakes such as a missing `;` or a misspelled property.
+
+<Callout type="tip" title="Try it now">
+Open your `about-me.html` in the browser, press `F12`, select the `<h1>` and change its color from the Styles panel.
+</Callout>
+
+## 3.14. Practical Application
+
+Time to use everything you learned! In HTML, you built a **personal portfolio website** (module 2, section 2.14). Now we will make it beautiful.
+
+### Setting up
+
+![Plan of the portfolio and the layout tool (Flexbox or Grid) used for each part](/images/css/portfolio-plan.svg)
+
+In your `my-portfolio` folder, create a file `style.css` and link it in the `<head>` of `index.html`:
+
+```html
+<link rel="stylesheet" href="style.css">
+```
+
+### Step 1: Reset and variables
+
+```css
+:root {
+  --main: #7c3aed;
+  --dark: #1e1b4b;
+  --light: #f5f3ff;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background: var(--light);
+}
+```
+
+### Step 2: Header and navigation (Flexbox)
+
+```css
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--dark);
+  color: white;
+}
+
+nav ul { display: flex; gap: 20px; list-style: none; padding: 0; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #c4b5fd; }
+```
+
+### Step 3: Sections and cards
+
+```css
+main { max-width: 900px; margin: 0 auto; padding: 24px; }
+section { padding: 32px 0; }
+h2 { color: var(--main); margin-bottom: 12px; }
+
+#about img { border-radius: 50%; }
+
+#skills ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+#skills li { background: var(--main); color: white; padding: 6px 16px; border-radius: 20px; }
+
+#projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+#projects h2 { grid-column: 1 / -1; }
+article { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: transform 0.2s; }
+article:hover { transform: translateY(-6px); }
+```
+
+### Step 4: The form and the footer
+
+```css
+form { display: grid; gap: 14px; max-width: 480px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #c4b5fd; border-radius: 8px; font: inherit; }
+input:focus, textarea:focus { outline: 2px solid var(--main); }
+button { background: var(--main); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+button:hover { background: var(--dark); }
+
+footer { text-align: center; padding: 20px; background: var(--dark); color: #c4b5fd; }
+```
+
+### Step 5: Responsive
+
+```css
+@media (max-width: 600px) {
+  header { flex-direction: column; gap: 10px; }
+}
+```
+
+<Callout type="note">
+We used `br` tags in the HTML form of section 2.14 to space the fields. With CSS Grid and `gap`, you can **remove the `<br>` tags** from your form.
+</Callout>
+
+### Testing your styles
+
+- [ ] Resize the window: does the page still look good on a phone width?
+- [ ] Hover each link, card and button. Do they react?
+- [ ] Press `Tab` to move in the form. Can you see where you are?
+- [ ] Is the text easy to read (contrast)?
+- [ ] Paste your CSS in the [W3C CSS Validator](https://jigsaw.w3.org/css-validator/#validate_by_input). Are there **0 errors**?
+
+<Callout type="tip" title="Challenge">
+Change the three variables at the top of `:root` to make a **dark theme** version of your portfolio. Only 3 lines should change.
+</Callout>
+
+## Task 3: Style Your Portfolio
+
+### Your task
+
+Now make the portfolio **yours**. Use the `my-portfolio` website you built in HTML (section 2.14) and write your own `style.css`. Do not copy the steps above: make your own design. Your portfolio must have:
+
+- An **external** `style.css` linked in `index.html`
+- **CSS variables** for at least three colors
+- A header with the **name on the left and the menu on the right** (Flexbox)
+- Skills shown as small **badges**
+- Projects shown as **cards in a Grid**, with a hover effect (`transition`)
+- A styled **contact form** with a visible `:focus` style
+- A **responsive** layout with at least one `@media` query
+- A **sticky** header, or a fixed "back to top" link
+
+Build it **yourself**. Below you can see what the result can look like.
+
+### Example
+
+The code is **locked**: when you finish your task, your teacher gives you the unlock code so you can compare your code with the example.
+
+<Playground height={620} lockCode="TASK3-CSS-2026" code={`
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam | Portfolio</title>
+    <style>
+      :root {
+        --main: #0ea5e9;
+        --dark: #0f172a;
+        --light: #f0f9ff;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html { scroll-behavior: smooth; }
+
+      body { font-family: system-ui, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); }
+
+      header {
+        position: sticky; top: 0;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 32px;
+        background: var(--dark); color: white;
+      }
+      header p { font-size: 0.85rem; color: #94a3b8; }
+      nav ul { display: flex; gap: 20px; list-style: none; padding: 0; }
+      nav a { color: white; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+      nav a:hover { border-color: var(--main); }
+
+      main { max-width: 900px; margin: 0 auto; padding: 24px; }
+      section { padding: 32px 0; }
+      h2 { color: var(--main); margin-bottom: 14px; }
+
+      #about { display: flex; align-items: center; gap: 24px; }
+      #about h2 { margin-bottom: 6px; }
+      #about img { border-radius: 50%; border: 4px solid var(--main); box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4); }
+
+      #skills ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+      #skills li { background: var(--main); color: white; padding: 6px 18px; border-radius: 999px; font-weight: 600; }
+
+      #projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+      #projects h2 { grid-column: 1 / -1; margin-bottom: 0; }
+      article { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: transform 0.2s, box-shadow 0.2s; }
+      article:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+      article h3 { margin-bottom: 6px; }
+
+      form { display: grid; gap: 6px; max-width: 480px; }
+      form br { display: none; }
+      input, textarea { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #bae6fd; border-radius: 8px; font: inherit; }
+      input:focus, textarea:focus { outline: 2px solid var(--main); }
+      button { background: var(--main); color: white; border: none; padding: 12px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+      button:hover { background: var(--dark); }
+
+      footer { text-align: center; padding: 20px; background: var(--dark); color: #94a3b8; }
+
+      @media (max-width: 600px) {
+        header { flex-direction: column; gap: 8px; }
+        #about { flex-direction: column; text-align: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Adam Benali</h1>
+        <p>Web development student</p>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about">
+        <img src="https://picsum.photos/id/64/200/200" alt="Photo of Adam smiling" width="160" height="160">
+        <div>
+          <h2>About me</h2>
+          <p>Hi! I'm <strong>Adam</strong>. I'm learning web development and I love building things for the web.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>My skills</h2>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript (coming soon)</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>My projects</h2>
+        <article>
+          <h3>Recipe page</h3>
+          <p>A page with my favorite pancake recipe.</p>
+        </article>
+        <article>
+          <h3>Sunny Café</h3>
+          <p>A website for a small coffee shop.</p>
+        </article>
+        <article>
+          <h3>About me</h3>
+          <p>My first styled page.</p>
+        </article>
+      </section>
+
+      <section id="contact">
+        <h2>Contact me</h2>
+        <form>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Adam Benali</p>
+    </footer>
+  </body>
+</html>
+`} />
+
+<Callout type="tip" title="Check your work">
+Does your portfolio still work when you shrink the window? Do the cards react on hover? Is the form easy to use? Show it to your teacher: you built a complete website with HTML and CSS!
+</Callout>
