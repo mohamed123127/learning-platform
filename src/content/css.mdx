@@ -156,31 +156,6 @@ Use **classes** for most styling. They can be reused. An `id` must be unique, so
 </style>
 `} />
 
-### Pseudo-classes and pseudo-elements
-
-A **pseudo-class** (one `:`) selects an element in a certain **state** or **position**. A **pseudo-element** (two `::`) styles a **part** of an element.
-
-<Playground height={280} code={`
-<a href="#" class="btn">Hover me</a>
-<ul>
-  <li>First</li>
-  <li>Second</li>
-  <li>Third</li>
-</ul>
-<p class="price">49</p>
-
-<style>
-  .btn { background: royalblue; color: white; padding: 8px 16px; text-decoration: none; }
-  .btn:hover { background: navy; }
-
-  li:first-child { font-weight: bold; }
-  li:nth-child(even) { color: gray; }
-
-  .price::before { content: "$"; }
-  .price::after  { content: " USD"; }
-</style>
-`} />
-
 ### Comments
 
 ```css
